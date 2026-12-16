@@ -183,7 +183,11 @@ async function main() {
 
   const infos = await imageInfo([...new Set([...wanted.values()].flatMap((w) => w.candidates))]);
   const manifest = {};
-  for (const [slug, { article, page, candidates, chosen }] of wanted) {
+  // Editors' choices and Wikipedia's own lead images go first; pictures taken from further down a
+  // page then skip any file another entry already uses, so two entries never share a thumbnail.
+  const used = new Set();
+  const order = [...wanted].sort(([, a], [, b]) => (a.chosen === 'wikipedia-page-image') - (b.chosen === 'wikipedia-page-image'));
+  for (const [slug, { article, page, candidates, chosen }] of order) {
     let pick = null;
     const refused = [];
     const skipped = [];
@@ -199,6 +203,10 @@ async function main() {
         refused.push(`File:${file} is "${licence || 'unknown licence'}"`);
         continue;
       }
+      if (chosen === 'wikipedia-page-image' && used.has(file)) {
+        skipped.push(`${file}: already used by another entry`);
+        continue;
+      }
       // From the page body, skip anything too small to be a real picture.
       if (chosen === 'wikipedia-page-image' && (info.width < 300 || info.height < 200)) {
         skipped.push(`${file}: only ${info.width}×${info.height}`);
@@ -212,6 +220,7 @@ async function main() {
       continue;
     }
     const { file, info, meta, licence } = pick;
+    used.add(file);
     const target = path.join(OUT_DIR, `${slug}.jpg`);
     const prev = previous[slug];
     let width = prev?.width;
