@@ -32,6 +32,8 @@ jobs:
       - run: npm ci
       - name: Fetch images and credits from Wikipedia
         run: npm run images
+        env:
+          DEBUG: "1"
       - name: Commit changes
         run: |
           git add content/images.json public/images/wiki

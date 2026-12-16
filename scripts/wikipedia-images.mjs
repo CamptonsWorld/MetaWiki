@@ -102,7 +102,9 @@ async function pageBodyImages(title) {
   const data = await api({ action: 'parse', page: title, prop: 'text', redirects: '1', disableeditsection: '1', disabletoc: '1' });
   const html = data.parse?.text ?? '';
   const files = [];
-  for (const tag of html.match(/<img\b[^>]*>/g) ?? []) {
+  const tags = html.match(/<img\b[^>]*>/g) ?? [];
+  if (process.env.DEBUG) console.log(`[debug] ${title}: ${html.length} chars of HTML, ${tags.length} <img> tags`, tags.slice(0, 4));
+  for (const tag of tags) {
     const src = tag.match(/\ssrc="([^"]+)"/)?.[1] ?? '';
     const width = Number(tag.match(/\swidth="(\d+)"/)?.[1] ?? 0);
     const height = Number(tag.match(/\sheight="(\d+)"/)?.[1] ?? 0);
@@ -183,9 +185,13 @@ async function main() {
   for (const [slug, { article, page, candidates, chosen }] of wanted) {
     let pick = null;
     const refused = [];
+    const skipped = [];
     for (const file of candidates) {
       const info = infos.get(file) ?? infos.get(file.replace(/_/g, ' '));
-      if (!info) continue;
+      if (!info) {
+        skipped.push(`${file}: not found`);
+        continue;
+      }
       const meta = Object.fromEntries(Object.entries(info.extmetadata ?? {}).map(([k, v]) => [k, v?.value]));
       const licence = plain(meta.LicenseShortName);
       if (meta.NonFree || !REUSABLE.test(licence)) {
@@ -193,12 +199,15 @@ async function main() {
         continue;
       }
       // From the page body, skip anything too small to be a real picture.
-      if (chosen === 'wikipedia-page-image' && (info.width < 300 || info.height < 200)) continue;
+      if (chosen === 'wikipedia-page-image' && (info.width < 300 || info.height < 200)) {
+        skipped.push(`${file}: only ${info.width}×${info.height}`);
+        continue;
+      }
       pick = { file, info, meta, licence };
       break;
     }
     if (!pick) {
-      report.push(`✗ ${slug}: ${refused.length ? `${refused.join('; ')}, which MetaWiki can't reuse` : 'no usable image found'}`);
+      report.push(`✗ ${slug}: ${refused.length ? `${refused.join('; ')}, which MetaWiki can't reuse` : 'no usable image found'}${skipped.length ? ` [${skipped.join('; ')}]` : ''}`);
       continue;
     }
     const { file, info, meta, licence } = pick;

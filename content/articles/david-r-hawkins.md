@@ -1,7 +1,6 @@
 ---
 title: David R. Hawkins
 type: person
-wikipedia: "David R. Hawkins"
 summary: American psychiatrist and spiritual teacher (1927–2012) best known for the Map of Consciousness, a scale of levels of consciousness from 20 to 1,000 that he introduced in Power vs. Force (1995) and that shapes the colour spectrum on MetaWiki.
 traditions: [Comparative mysticism]
 era: 1927–2012
