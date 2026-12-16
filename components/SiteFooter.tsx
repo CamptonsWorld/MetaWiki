@@ -19,6 +19,7 @@ const COLUMNS = [
       { href: '/forum', label: 'Forum' },
       { href: '/brand/logos', label: 'Logo concepts' },
       { href: '/standards', label: 'Editorial standards' },
+      { href: '/credits', label: 'Image credits' },
     ],
   },
   {

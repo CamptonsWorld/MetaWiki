@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { ArticleMeta } from '@/lib/content';
 import { ENTRY_TYPE_LABELS } from '@/lib/content/schema';
 import { levelFor, spectrumColor } from '@/lib/hawkins';
-import Emblem from './Emblem';
+import Thumb from './Thumb';
 
 export default function ArticleCard({ article, size = 'md' }: { article: ArticleMeta; size?: 'md' | 'sm' }) {
   const color = spectrumColor(article.spectrum);
@@ -14,7 +14,7 @@ export default function ArticleCard({ article, size = 'md' }: { article: Article
       style={{ ['--lvl' as string]: color }}
     >
       <div className="relative aspect-[16/9] overflow-hidden border-b border-line">
-        <Emblem slug={article.slug} type={article.type} color={color} className="h-full w-full transition duration-500 group-hover:scale-[1.04]" />
+        <Thumb article={article} sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw" className="transition duration-500 group-hover:scale-[1.04]" />
         <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-white/90 backdrop-blur">
           {ENTRY_TYPE_LABELS[article.type].singular}
         </span>

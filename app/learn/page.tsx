@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Emblem from '@/components/Emblem';
+import Thumb from '@/components/Thumb';
 import PathProgress from '@/components/PathProgress';
 import TodayPractice from '@/components/widgets/TodayPractice';
 import { getArticles } from '@/lib/content';
 import { getPaths, getPractices } from '@/lib/content/extras';
-import { spectrumColor } from '@/lib/hawkins';
 
 export const metadata: Metadata = {
   title: 'Learn',
@@ -32,8 +31,8 @@ export default function LearnPage() {
                 {p.steps.slice(0, 4).map((s) => {
                   const a = bySlug.get(s.slug)!;
                   return (
-                    <span key={s.slug} className="h-12 w-12 overflow-hidden rounded-full border-2 border-bg">
-                      <Emblem slug={a.slug} type={a.type} color={spectrumColor(a.spectrum)} className="h-full w-full" />
+                    <span key={s.slug} title={a.title} className="relative h-14 w-14 overflow-hidden rounded-full border-2 border-bg">
+                      <Thumb article={a} sizes="56px" />
                     </span>
                   );
                 })}

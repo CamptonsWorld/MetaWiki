@@ -39,9 +39,9 @@ side and is honest about the difference.
 
 | Area | Route | What it does |
 | --- | --- | --- |
-| **Articles** | `/wiki` | 21 entries across concepts, traditions, consciousness science, people, texts, practices and symbols. Filter by type or tradition, or sort along the spectrum. Generated thumbnails for every entry |
+| **Articles** | `/wiki` | 21 entries across concepts, traditions, consciousness science, people, texts, practices and symbols. Filter by type or tradition, or sort along the spectrum. Each entry shows the picture Wikipedia uses for the same topic, with its credit |
 | **Article reader** | `/wiki/[slug]` | Reading-level tabs, claim labels you can hide, hover previews for every `[[wiki link]]`, infobox with spectrum meter, sources, *Cite this page* (APA, MLA, Chicago) and *Read next* |
-| **Home** | `/` | Leading titles, *Recommended for you* (from your reading history, kept in your browser), teaching of the day, today's practice, spectrum explorer and the Dimension Viewer |
+| **Home** | `/` | The original MetaWiki lettering, then ten numbered sections: a picture-led featured entry, today's teaching and practice, the Dimension Viewer, the spectrum explorer, *Recommended for you* (from your reading history, kept in your browser), learning paths and more |
 | **Learn** | `/learn` | Four guided learning paths with progress tracking and a quiz at the end of each |
 | **Daily practice** | `/practice` | Twelve short practices, a daily routine quick guide, streak tracking and evidence grades |
 | **The Map** | `/map` | Hawkins' seventeen levels, the entries placed at each, and where the scale came from |
@@ -50,6 +50,7 @@ side and is honest about the difference.
 | **Suggestion box** | `/suggest` | Turns an idea into a prefilled GitHub issue or a message to copy into Discord |
 | **Bug box** | `/report-bug` | Same, for problems, with browser details added automatically |
 | **Glossary** | `/glossary` | Plain definitions from ātman to Φ, linkable from any article |
+| **Image credits** | `/credits` | The author, licence and source of every picture on the site |
 | **Search** | header | Instant search across articles, glossary and pages, from every page |
 | **Logo concepts** | `/brand/logos` | Fifty logo concepts drawn in code, filterable by family |
 
@@ -100,6 +101,7 @@ npm run dev          # http://localhost:3000
 | `npm run lint` / `npm run typecheck` | ESLint and TypeScript checks |
 | `npm run build` | Production build. Every page is generated ahead of time as static HTML |
 | `npm run test:e2e` | Browser tests with Playwright (run `npm run build` first) |
+| `npm run images` | Fetch each article's Wikipedia picture and credit (the *Wikipedia images* GitHub Action does this for you) |
 | `npm run check` | Lint, type check, tests and build in one go |
 
 GitHub Actions runs all of these on every pull request, and Vercel builds a preview for each one.
@@ -118,7 +120,7 @@ app/                    Pages and routes (Next.js App Router)
   suggest/, report-bug/ Suggestion and bug boxes
   brand/logos/          The fifty logo concepts
   icon.svg, favicon.ico Browser icons
-components/             UI: header, search, reader, cards, thumbnails (Emblem), spectrum meter
+components/             UI: header, search, reader, cards, thumbnails (Thumb, with Emblem as the fallback), spectrum meter
   widgets/              Dimension Viewer, spectrum explorer, breath pacer, daily teaching and practice, constellation
   brand/                Logo concepts
 content/
@@ -197,4 +199,6 @@ are required; optional ones are listed in [`.env.example`](.env.example).
 
 - The **Dimension Viewer** is Campton's interactive work, originally published at [campton.live](https://campton.live).
 - Daily teachings use public-domain translations credited in [`content/teachings.yaml`](content/teachings.yaml).
+- Article pictures come from Wikipedia and Wikimedia Commons, each under the licence and with the author named on
+  the article and on the [image credits page](app/credits/page.tsx) (data in [`content/images.json`](content/images.json)).
 - The Map of Consciousness is the work of David R. Hawkins; MetaWiki presents it as a model with its critique.

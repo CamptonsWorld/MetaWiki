@@ -1,6 +1,8 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LOGOS } from '@/components/brand/logos';
-import { getArticles, getGlossary, toMeta } from '@/lib/content';
+import { getArticles, getGlossary, loadWikiImages, toMeta } from '@/lib/content';
 import { getCollections, getForumSeed, getPaths, getPractices, getTeachings } from '@/lib/content/extras';
 import { buildGraph } from '@/lib/graph';
 import { HAWKINS_LEVELS, levelFor, spectrumPosition } from '@/lib/hawkins';
@@ -100,14 +102,40 @@ describe('brand and graph', () => {
     expect(new Set(LOGOS.map((l) => l.id)).size).toBe(50);
   });
 
-  it('lays out the concept graph inside its box', () => {
+  it('lays out the concept graph inside its box, with no bubble covering another', () => {
     const g = buildGraph(getArticles().map(toMeta));
     expect(g.nodes).toHaveLength(getArticles().length);
     for (const n of g.nodes) {
-      expect(n.x).toBeGreaterThanOrEqual(0);
-      expect(n.x).toBeLessThanOrEqual(g.width);
-      expect(n.y).toBeGreaterThanOrEqual(0);
-      expect(n.y).toBeLessThanOrEqual(g.height);
+      expect(n.x - n.w / 2).toBeGreaterThanOrEqual(0);
+      expect(n.x + n.w / 2).toBeLessThanOrEqual(g.width);
+      expect(n.y - n.h / 2).toBeGreaterThanOrEqual(0);
+      expect(n.y + n.h / 2).toBeLessThanOrEqual(g.height);
     }
+    for (let i = 0; i < g.nodes.length; i++) {
+      for (let j = i + 1; j < g.nodes.length; j++) {
+        const a = g.nodes[i];
+        const b = g.nodes[j];
+        const overlap = Math.abs(a.x - b.x) < (a.w + b.w) / 2 && Math.abs(a.y - b.y) < (a.h + b.h) / 2;
+        expect(overlap, `${a.title} overlaps ${b.title}`).toBe(false);
+      }
+    }
+  });
+});
+
+describe('Wikipedia images', () => {
+  const images = loadWikiImages();
+
+  it('only uses pictures MetaWiki may reuse, and every file is present', () => {
+    for (const [slug, img] of Object.entries(images)) {
+      expect(getArticles().some((a) => a.slug === slug), `${slug} is not an article`).toBe(true);
+      expect(img.licence, slug).toMatch(/^(public domain|pdm?\b|pdm?-|cc0|cc[ -]by(-sa)?[ -]\d)/i);
+      expect(fs.existsSync(path.join(process.cwd(), 'public', img.src)), img.src).toBe(true);
+      expect(img.artist.length, `${slug} needs an author credit`).toBeGreaterThan(0);
+    }
+  });
+
+  it('never gives two entries the same picture', () => {
+    const files = Object.values(images).map((i) => i.file);
+    expect(new Set(files).size).toBe(files.length);
   });
 });

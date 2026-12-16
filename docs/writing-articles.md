@@ -23,6 +23,8 @@ facts:                             # optional rows for the infobox
   - label: Born
     value: c. 204/5 CE, probably in Egypt
 featured: false                    # true marks it as a featured entry
+wikipedia: "Plotinus"              # optional: the English Wikipedia article on the same topic; its picture becomes the thumbnail
+image: "File:Plotinos.jpg"         # optional: a Wikimedia Commons file to use instead of Wikipedia's picture
 spectrum: 600                      # optional: thematic placement on the Map of Consciousness (20–1000), see below
 spectrumNote: Placed at Peace, …   # optional: one line explaining the placement
 status: draft                      # draft until an editor reviews it, then: reviewed
@@ -113,3 +115,15 @@ Then open a pull request. An editor reviews it against the sources before it is 
 
 Article images are not set up yet. When they are, use only images with a clear license (for example
 public-domain or Creative Commons images from Wikimedia Commons), with the credit and license recorded.
+
+## Pictures
+
+Name the matching English Wikipedia article in `wikipedia:` and the picture takes care of itself. When you push
+your branch, the **Wikipedia images** GitHub Action asks Wikipedia for that page's lead image (or, if it has
+none, the first picture on the page), checks that its licence allows reuse (public domain, CC0, CC BY or
+CC BY-SA), saves a copy in `public/images/wiki/` and records the author and licence in `content/images.json`.
+The article then shows the picture with its credit, and it appears on the [image credits](/credits) page.
+
+To pick a different picture, set `image:` to any file on Wikimedia Commons. If no free picture exists, the
+entry keeps a drawn emblem in its spectrum colour. You can run the same step yourself with `npm run images`.
+

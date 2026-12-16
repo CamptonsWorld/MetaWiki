@@ -5,6 +5,8 @@
 @theme {
   --font-heading: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  /* The original site's hero face: Apple's system font where it exists, and Inter, its open-source twin, everywhere else. */
+  --font-display: -apple-system, BlinkMacSystemFont, 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
   --color-bg: var(--mw-bg);
   --color-surface: var(--mw-surface);
   --color-surface-2: var(--mw-surface-2);
@@ -214,16 +216,58 @@ li.claim {
 }
 
 /* ---------- Background ---------- */
-/* One mandala, centred and sized to the smaller side of the window, so it is never cut off. */
+/* The mandala is centred on whatever holds it (the home page logo), and fades out at its edge. */
 .sacred-geometry {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: min(88vmin, 820px);
-  height: min(88vmin, 820px);
+  width: min(150vw, 720px);
+  height: min(150vw, 720px);
   translate: -50% -50%;
   pointer-events: none;
   stroke: var(--mw-geometry);
+  mask-image: radial-gradient(circle, #000 45%, transparent 72%);
+}
+
+/* ---------- Hero title: the original MetaWiki lettering ---------- */
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow:
+    0 1px 0 #ffffff,
+    0 2px 0 #cbd5e1,
+    0 3px 0 #94a3b8,
+    0 4px 0 #475569,
+    0 6px 14px rgba(0, 0, 0, 0.95),
+    0 12px 35px rgba(0, 0, 0, 0.9),
+    0 0 50px rgba(255, 255, 255, 0.4);
+}
+[data-theme='light'] .hero-title {
+  color: #0f172a;
+  text-shadow:
+    0 1px 0 #334155,
+    0 2px 0 #64748b,
+    0 3px 0 #94a3b8,
+    0 12px 30px rgba(15, 23, 42, 0.18);
+}
+.hero-sub {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: #cbd5e1;
+}
+[data-theme='light'] .hero-sub {
+  color: #334155;
+}
+
+/* Text laid over a photograph stays white in both themes. */
+.on-photo-side {
+  background: linear-gradient(to right, rgba(3, 3, 8, 0.95) 0%, rgba(3, 3, 8, 0.8) 42%, rgba(3, 3, 8, 0.15) 70%, transparent 100%);
+}
+.on-photo {
+  background: linear-gradient(to top, rgba(3, 3, 8, 0.94) 0%, rgba(3, 3, 8, 0.72) 38%, rgba(3, 3, 8, 0.1) 72%, transparent 100%);
 }
 .aurora {
   position: absolute;

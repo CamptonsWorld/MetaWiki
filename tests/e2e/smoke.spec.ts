@@ -18,13 +18,15 @@ test('home page shows identity, leading titles and widgets, with search only in 
   const errors = trackErrors(page);
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'MetaWiki' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Leading titles' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Start with the big questions' })).toBeVisible();
+  // The featured entry shows a real Wikipedia picture.
+  await expect(page.locator('section[aria-labelledby="featured"] img[src*="images%2Fwiki"]').first()).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Recommended for you' })).toBeVisible();
   await expect(page.getByText('Teaching of the day')).toBeVisible();
   await expect(page.getByRole('region', { name: "Today's practice" })).toBeVisible();
   await expect(page.locator('iframe[title^="Dimension Viewer"]')).toHaveCount(1);
   await expect(page.getByRole('combobox', { name: 'Search MetaWiki' })).toHaveCount(1);
-  await page.getByRole('link', { name: 'Browse the library →' }).click();
+  await page.getByRole('link', { name: 'All articles →' }).click();
   await expect(page).toHaveURL(/\/wiki$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Articles' })).toBeVisible();
   expect(errors).toEqual([]);
@@ -158,4 +160,15 @@ test('unknown pages return the custom 404', async ({ page }) => {
   const res = await page.goto('/wiki/not-a-real-entry');
   expect(res?.status()).toBe(404);
   await expect(page.getByRole('heading', { name: 'This page is not in the library yet' })).toBeVisible();
+});
+
+test('articles credit the Wikipedia picture they show', async ({ page }) => {
+  await page.goto('/wiki/plotinus');
+  const figure = page.locator('figure').filter({ hasText: 'The image Wikipedia shows for this topic' });
+  await expect(figure.locator('img')).toBeVisible();
+  await expect(figure).toContainText('Public domain');
+  await page.goto('/credits');
+  await expect(page.getByRole('heading', { level: 1, name: 'Image credits' })).toBeVisible();
+  await expect(page.locator('a[href="/wiki/plotinus"]', { hasText: 'Plotinus' })).toBeVisible();
+  await expect(page.locator('a[href="https://en.wikipedia.org/wiki/Plotinus"]')).toBeVisible();
 });

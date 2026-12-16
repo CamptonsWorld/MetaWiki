@@ -5,6 +5,7 @@ import ArticleReader from '@/components/ArticleReader';
 import ArticleCard from '@/components/ArticleCard';
 import CiteThis from '@/components/CiteThis';
 import Emblem from '@/components/Emblem';
+import Thumb from '@/components/Thumb';
 import ReadingTracker from '@/components/ReadingTracker';
 import SpectrumMeter from '@/components/SpectrumMeter';
 import { spectrumColor } from '@/lib/hawkins';
@@ -70,9 +71,32 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const color = spectrumColor(article.spectrum);
   const infobox = (
     <div className="glass overflow-hidden rounded-2xl">
-      <div className="aspect-[16/9] border-b border-line">
-        <Emblem slug={article.slug} type={article.type} color={color} className="h-full w-full" />
-      </div>
+      {article.thumb ? (
+        <figure className="border-b border-line">
+          <div className="overflow-hidden bg-black/40" style={{ aspectRatio: Math.min(16 / 9, Math.max(4 / 5, article.thumb.width / article.thumb.height)) }}>
+            <Thumb article={article} sizes="(min-width: 1024px) 320px, 100vw" alt={article.thumb.alt} priority />
+          </div>
+          <figcaption className="px-5 pt-3 text-xs leading-relaxed text-faint">
+            {article.thumb.chosen === 'editor' ? 'Image chosen by the editors' : 'The image Wikipedia shows for this topic'}.{' '}
+            <a href={article.thumb.fileUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-line-strong underline-offset-2 hover:text-ink">
+              {article.thumb.artist}
+            </a>
+            ,{' '}
+            {article.thumb.licenceUrl ? (
+              <a href={article.thumb.licenceUrl} target="_blank" rel="noopener noreferrer license" className="underline decoration-line-strong underline-offset-2 hover:text-ink">
+                {article.thumb.licence}
+              </a>
+            ) : (
+              article.thumb.licence
+            )}
+            , via Wikimedia Commons.
+          </figcaption>
+        </figure>
+      ) : (
+        <div className="aspect-[16/9] border-b border-line">
+          <Emblem slug={article.slug} type={article.type} color={color} className="h-full w-full" />
+        </div>
+      )}
       <div className="p-5">
       <div className="font-heading text-lg font-bold text-ink">{article.title}</div>
       <dl className="mt-3 divide-y divide-line text-sm">
@@ -99,6 +123,21 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <div className="flex gap-3 py-2">
             <dt className="w-24 shrink-0 text-faint">Era</dt>
             <dd className="text-muted">{article.era}</dd>
+          </div>
+        )}
+        {article.wikipedia && (
+          <div className="flex gap-3 py-2">
+            <dt className="w-24 shrink-0 text-faint">Wikipedia</dt>
+            <dd className="text-muted">
+              <a
+                href={article.thumb?.wikipedia ?? `https://en.wikipedia.org/wiki/${encodeURIComponent(article.wikipedia.replace(/ /g, '_'))}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-ink"
+              >
+                {article.wikipedia} ↗
+              </a>
+            </dd>
           </div>
         )}
         {article.facts.map((f) => (

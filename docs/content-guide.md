@@ -108,7 +108,10 @@ Daily practices live in `content/practices.yaml`; longer practice entries are ar
   Always give the translator and year. Short quotations from modern authors are fine with a full source.
 - Images must have a clear license (public domain, Creative Commons with credit) recorded next to them.
   Do not reuse art from the original site unless its license is known.
-- Thumbnails are generated from each article's type and spectrum colour, so no image is needed to publish.
+- Thumbnails are the picture Wikipedia shows for the same topic, fetched with its author and licence by the
+  *Wikipedia images* GitHub Action (see [Writing articles](writing-articles.md#pictures)). Only public domain,
+  CC0, CC BY and CC BY-SA files are used, every one is credited on the article and on `/credits`, and an
+  entry with no free picture keeps a drawn emblem in its spectrum colour.
 
 ## 9. AI-assisted drafting
 
