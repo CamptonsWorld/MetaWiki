@@ -1,0 +1,205 @@
+# MetaWiki glossary. Each term can be linked from any article with [[term]] or [[id|label]].
+# Keep definitions to one or two plain sentences. `see` points to a full article, if there is one.
+
+- id: anamnesis
+  term: Anamnesis
+  definition: Plato's idea that learning is a kind of recollection, in which the soul remembers the Forms it knew before birth.
+  tradition: Platonism
+  see: theory-of-forms
+
+- id: anima-animus
+  term: Anima and animus
+  definition: In Jung's psychology, the inner feminine image in a man (anima) and the inner masculine image in a woman (animus), which mediate between the ego and the unconscious.
+  aliases: [anima, animus]
+  tradition: Analytical psychology
+  see: carl-jung
+
+- id: archetype
+  term: Archetype
+  definition: In Jung's psychology, an inherited pattern of the psyche that shapes images, myths and behaviour across cultures, such as the Mother, the Hero or the Trickster.
+  aliases: [archetypes]
+  tradition: Analytical psychology
+  see: collective-unconscious
+
+- id: archon
+  term: Archon
+  definition: In several Gnostic systems, one of the ruling powers who govern the material cosmos on behalf of the Demiurge and keep souls from returning to their source.
+  aliases: [archons]
+  tradition: Gnosticism
+  see: gnosticism
+
+- id: as-above-so-below
+  term: As above, so below
+  definition: A modern summary of the Emerald Tablet's teaching that the heavens and the earth, and the cosmos and the human being, mirror one another.
+  tradition: Hermeticism
+  see: hermeticism
+
+- id: atman
+  term: Ātman
+  definition: In Hindu philosophy, the innermost self. Advaita Vedānta teaches that ātman is identical with Brahman.
+  aliases: [atman, Atman]
+  tradition: Vedānta
+  see: advaita-vedanta
+
+- id: baqa
+  term: Baqāʾ
+  definition: 'In Sufism, "subsistence": the state after fanāʾ in which the mystic returns to ordinary life, now living through God rather than the separate ego.'
+  aliases: [baqa, baqaa]
+  tradition: Sufism
+  see: sufism
+
+- id: brahman
+  term: Brahman
+  definition: In the Upanishads and Vedānta, the ultimate reality underlying all things, often described as being, consciousness and bliss (sat-cit-ānanda).
+  tradition: Vedānta
+  see: advaita-vedanta
+
+- id: dao
+  term: Dao
+  definition: Literally "way" or "path". In Daoist thought, the nameless source and pattern of all things, which cannot be fully captured in words.
+  aliases: [tao, the Tao, the Dao]
+  tradition: Daoism
+  see: taoism
+
+- id: de
+  term: De
+  definition: Often translated "virtue" or "power". In Daoism, the potency a thing or person has when it acts in accord with the Dao.
+  aliases: [te]
+  tradition: Daoism
+  see: tao-te-ching
+
+- id: demiurge
+  term: Demiurge
+  definition: The craftsman who shapes the cosmos. In Plato's Timaeus he is good and copies the Forms; in many Gnostic texts he is an ignorant or arrogant lesser god.
+  tradition: Platonism and Gnosticism
+  see: gnosticism
+
+- id: dhikr
+  term: Dhikr
+  definition: '"Remembrance": the Sufi practice of repeating names of God or sacred phrases, aloud or silently, to keep the heart turned toward God.'
+  aliases: [zikr]
+  tradition: Sufism
+  see: sufism
+
+- id: ein-sof
+  term: Ein Sof
+  definition: 'In Kabbalah, "the Infinite": God as unlimited and unknowable, beyond the sefirot through which the divine becomes manifest.'
+  aliases: [ayn sof, en sof]
+  tradition: Kabbalah
+  see: tree-of-life
+
+- id: emanation
+  term: Emanation
+  definition: The idea that reality flows out from a single source in stages, like light from the sun, rather than being created by a deliberate act. Central to Neoplatonism.
+  tradition: Neoplatonism
+  see: neoplatonism
+
+- id: fana
+  term: Fanāʾ
+  definition: In Sufism, the "passing away" of the ego's sense of separate existence in the experience of God.
+  aliases: [fana, fanaa]
+  tradition: Sufism
+  see: sufism
+
+- id: form
+  term: Form
+  definition: In Plato's philosophy, an eternal, unchanging pattern (such as Justice or Beauty itself) that particular things in the world imitate or "participate" in.
+  aliases: [forms, eidos, idea]
+  tradition: Platonism
+  see: theory-of-forms
+
+- id: gnosis
+  term: Gnosis
+  definition: Greek for "knowledge". In religious usage, a direct, saving knowledge of the divine and of one's own origin, as opposed to belief or reasoning alone.
+  tradition: Gnosticism and Hermeticism
+  see: gnosticism
+
+- id: henosis
+  term: Henosis
+  definition: Greek for "union" or "oneness". In Neoplatonism, the soul's mystical union with the One.
+  tradition: Neoplatonism
+  see: plotinus
+
+- id: hermes-trismegistus
+  term: Hermes Trismegistus
+  definition: '"Thrice-great Hermes", a legendary sage blending the Greek god Hermes and the Egyptian god Thoth, to whom the Hermetic writings were attributed.'
+  tradition: Hermeticism
+  see: hermeticism
+
+- id: individuation
+  term: Individuation
+  definition: Jung's term for the lifelong process of integrating conscious and unconscious parts of the psyche, so that a person becomes a whole, distinct individual.
+  tradition: Analytical psychology
+  see: carl-jung
+
+- id: jnana-yoga
+  term: Jñāna yoga
+  definition: The "path of knowledge" in Hindu thought, which seeks liberation through discrimination between the real and the unreal and through direct insight into the Self.
+  aliases: [jnana yoga, path of knowledge]
+  tradition: Vedānta
+  see: self-inquiry
+
+- id: logos
+  term: Logos
+  definition: Greek for "word", "reason" or "account". For Heraclitus and the Stoics, the rational order of the cosmos; in the Gospel of John, the divine Word.
+  tradition: Greek philosophy and Christianity
+
+- id: maya
+  term: Māyā
+  definition: In Advaita Vedānta, the power by which the one reality appears as a world of many separate things. Often translated "illusion", though "appearance" is closer.
+  aliases: [maya]
+  tradition: Vedānta
+  see: advaita-vedanta
+
+- id: moksha
+  term: Mokṣa
+  definition: Liberation from the cycle of birth and death. In Advaita Vedānta, it is the recognition that one's self has always been Brahman.
+  aliases: [moksha, moksa, liberation]
+  tradition: Hinduism
+  see: advaita-vedanta
+
+- id: nous
+  term: Nous
+  definition: Greek for "mind" or "intellect". In Neoplatonism, the second level of reality after the One, which contains the Forms and thinks itself.
+  aliases: [intellect, Intellect]
+  tradition: Neoplatonism
+  see: neoplatonism
+
+- id: pleroma
+  term: Pleroma
+  definition: Greek for "fullness". In Valentinian and related Gnostic systems, the divine realm of light inhabited by the aeons.
+  tradition: Gnosticism
+  see: gnosticism
+
+- id: prisca-theologia
+  term: Prisca theologia
+  definition: 'The Renaissance belief in an "ancient theology": a single divine wisdom taught by sages such as Hermes, Zoroaster and Plato before and alongside Christianity.'
+  aliases: [ancient theology, perennial philosophy]
+  tradition: Renaissance Hermeticism
+  see: hermeticism
+
+- id: sefirot
+  term: Sefirot
+  definition: In Kabbalah, the ten emanations or attributes through which the infinite God (Ein Sof) creates and sustains the world, arranged as the Tree of Life.
+  aliases: [sephiroth, sefirah, sephirah]
+  tradition: Kabbalah
+  see: tree-of-life
+
+- id: shadow
+  term: Shadow
+  definition: In Jung's psychology, the parts of the personality a person does not recognise or accept as their own, often projected onto others.
+  tradition: Analytical psychology
+  see: carl-jung
+
+- id: sophia
+  term: Sophia
+  definition: Greek for "wisdom". In many Gnostic myths, the aeon whose fall or error leads to the creation of the material world.
+  tradition: Gnosticism
+  see: gnosticism
+
+- id: wu-wei
+  term: Wu wei
+  definition: '"Non-action" or "effortless action". In Daoism, acting spontaneously in harmony with the Dao rather than through force or contrivance.'
+  aliases: [wuwei, non-action, effortless action]
+  tradition: Daoism
+  see: tao-te-ching

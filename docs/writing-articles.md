@@ -1,0 +1,104 @@
+# Writing a MetaWiki article
+
+Articles are Markdown files in `content/articles/`. The file name is the page address:
+`content/articles/plotinus.md` becomes `/wiki/plotinus`. Use lowercase words joined by dashes.
+
+The quickest way to start is to copy an existing article and change it.
+
+## 1. Frontmatter
+
+The block between the `---` lines describes the article. Every field is checked when the site builds, and
+the build stops with a clear message if something is wrong.
+
+```yaml
+---
+title: Plotinus                    # shown as the page heading
+type: person                       # concept | tradition | person | text | practice | symbol
+summary: One or two sentences (40–360 characters) shown on cards, in search and in previews.
+traditions: [Neoplatonism, Platonism]   # names must be listed in content/traditions.yaml
+era: c. 204/5–270 CE               # optional
+aliases: [Plotinos]                # other names people might link or search for
+related: [neoplatonism, theory-of-forms]  # file names of other articles, shown under "Read next"
+facts:                             # optional rows for the infobox
+  - label: Born
+    value: c. 204/5 CE, probably in Egypt
+featured: false                    # true puts it in "Start here" on the home page
+status: draft                      # draft until an editor reviews it, then: reviewed
+reviewedBy: Jane Doe               # the editor, once reviewed
+updated: 2026-12-16
+sources:                           # at least three
+  - author: Lloyd Gerson
+    title: Plotinus
+    publisher: Stanford Encyclopedia of Philosophy
+    url: https://plato.stanford.edu/entries/plotinus/
+  - author: Pierre Hadot
+    title: Plotinus or The Simplicity of Vision
+    publisher: University of Chicago Press
+    year: 1993
+---
+```
+
+If a value contains a colon followed by a space, wrap it in quotes: `title: "Taoism: Growth of a Religion"`.
+
+## 2. Reading levels
+
+The body is split into up to three levels with top-level `#` headings, in this order:
+
+```markdown
+# Introduction
+The essentials, in plain language. Required.
+
+# Deeper
+Ideas, history and practice in more depth. Use ## headings for sections.
+
+# Scholarly
+Debates, sources, dating and open questions.
+```
+
+`##` headings inside each level become that level's "On this page" list.
+
+## 3. Claim labels
+
+Start a paragraph (or a list item) with one of these tags:
+
+| Tag | Shown as | Use it for |
+| --- | --- | --- |
+| `[history]` | Historical record | Dates, people, texts and events historians broadly agree on |
+| `[teaching]` | Tradition teaches | What a tradition holds, reported without endorsing or dismissing it |
+| `[interpretation]` | Interpretation | How scholars or later thinkers read the material |
+| `[speculative]` | Speculative | Contested, fringe or untestable claims |
+
+```markdown
+[teaching] Advaita teaches that the self is identical with Brahman.
+
+- [history] **Porphyry** (c. 234–305) edited the Enneads.
+```
+
+## 4. Links
+
+- Link to another article or a glossary term with double brackets: `[[Plotinus]]`, `[[Advaita Vedānta]]`.
+- Change the visible text with a bar: `[[theory-of-forms|Plato's Forms]]`.
+- Targets match an article's file name, title or aliases, or a glossary term's id, term or aliases. Accents,
+  capitals and apostrophes don't matter.
+- A link that matches nothing fails the tests, so typos are caught before publishing.
+- Ordinary web links use normal Markdown: `[Stanford Encyclopedia](https://plato.stanford.edu/)`.
+
+## 5. Glossary terms
+
+Add terms to `content/glossary.yaml`. Each needs an `id` (lowercase-with-dashes), a `term` and a short
+`definition`, and can point to a full article with `see`.
+
+## 6. Check your work
+
+```bash
+npm test        # checks frontmatter, sources, links and labels in every article
+npm run dev     # preview at http://localhost:3000
+```
+
+Then open a pull request. An editor reviews it against the sources before it is merged, and changes
+`status` to `reviewed`.
+
+## Images
+
+Article images are not set up yet. When they are, use only images with a clear license (for example
+public-domain or Creative Commons images from Wikimedia Commons), with the credit and license recorded.
