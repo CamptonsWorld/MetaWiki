@@ -1,6 +1,7 @@
 ---
 title: Non-duality
 type: concept
+wikipedia: "Nondualism"
 summary: The idea, found in many traditions, that the separation between self and world, or between self and the ultimate, is not finally real. Traditions differ sharply on what "not two" means.
 traditions: [Vedānta, Buddhism, Daoism, Neoplatonism, Comparative mysticism]
 era: Ancient to modern

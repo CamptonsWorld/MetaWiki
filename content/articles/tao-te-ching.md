@@ -1,6 +1,7 @@
 ---
 title: Tao Te Ching
 type: text
+wikipedia: "Tao Te Ching"
 summary: The classic of the Way and its power, a short Chinese text of 81 chapters attributed to Laozi, which teaches yielding, simplicity and effortless action in harmony with the nameless Dao. It is one of the most translated books in the world.
 traditions: [Daoism]
 era: Compiled c. 4th–3rd centuries BCE

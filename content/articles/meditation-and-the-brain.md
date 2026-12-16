@@ -1,6 +1,7 @@
 ---
 title: Meditation and the brain
 type: science
+wikipedia: "Research on meditation"
 summary: What neuroscience and clinical research have found about contemplative practice, from the default mode network and gamma waves in long-term meditators to the evidence for mindfulness programmes and their limits.
 traditions: [Consciousness science, Buddhism]
 era: 1970s–present

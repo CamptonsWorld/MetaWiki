@@ -70,6 +70,10 @@ export const articleFrontmatterSchema = z.object({
   related: z.array(z.string()).default([]),
   facts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
   featured: z.boolean().default(false),
+  /** Title of the matching English Wikipedia article. Its lead image becomes the thumbnail (see scripts/wikipedia-images.mjs). */
+  wikipedia: z.string().min(1).optional(),
+  /** Optional Wikimedia Commons file to use instead of Wikipedia's lead image, e.g. "File:Plotinos.jpg". */
+  image: z.string().regex(/^File:.+/, 'Use a Commons file name such as "File:Plotinos.jpg"').optional(),
   /** Thematic placement on Hawkins' Map of Consciousness (20–1000). A design and teaching device, not a measurement. */
   spectrum: z.number().int().min(20).max(1000).optional(),
   spectrumNote: z.string().optional(),
@@ -79,6 +83,24 @@ export const articleFrontmatterSchema = z.object({
   sources: z.array(sourceSchema).min(3, 'Every article needs at least three sources'),
 });
 export type ArticleFrontmatter = z.infer<typeof articleFrontmatterSchema>;
+
+/** One entry of content/images.json, written by scripts/wikipedia-images.mjs. */
+export const wikiImageSchema = z.object({
+  src: z.string().regex(/^\/images\/wiki\/[a-z0-9-]+\.jpg$/),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  alt: z.string(),
+  file: z.string(),
+  fileUrl: z.url(),
+  artist: z.string(),
+  licence: z.string(),
+  licenceUrl: z.url().nullable(),
+  attributionRequired: z.boolean(),
+  wikipedia: z.url().nullable(),
+  chosen: z.enum(['editor', 'wikipedia-lead-image']),
+});
+export type WikiImage = z.infer<typeof wikiImageSchema>;
+export const wikiImagesSchema = z.record(z.string(), wikiImageSchema);
 
 export const pageFrontmatterSchema = z.object({
   title: z.string().min(1),

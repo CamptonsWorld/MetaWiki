@@ -1,6 +1,7 @@
 ---
 title: The hard problem of consciousness
 type: science
+wikipedia: "Hard problem of consciousness"
 summary: The question of why and how physical processes in the brain give rise to subjective experience at all, named by the philosopher David Chalmers in 1994 and still the central puzzle of consciousness research.
 traditions: [Philosophy of mind, Consciousness science]
 era: Named 1994–95; roots in Descartes and earlier

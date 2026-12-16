@@ -1,6 +1,7 @@
 ---
 title: Panpsychism
 type: science
+wikipedia: "Panpsychism"
 summary: The view that consciousness, in some simple form, is a fundamental and widespread feature of the physical world rather than something that appears only in brains. An ancient idea now seriously debated in the philosophy of mind.
 traditions: [Philosophy of mind, Greek philosophy]
 era: Ancient roots; modern revival from the 1990s

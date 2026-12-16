@@ -1,6 +1,7 @@
 ---
 title: Collective unconscious
 type: concept
+wikipedia: "Collective unconscious"
 summary: Carl Jung's proposal that beneath each person's private unconscious lies a deeper layer shared by all humans, structured by inherited patterns he called archetypes.
 traditions: [Analytical psychology]
 era: 20th century

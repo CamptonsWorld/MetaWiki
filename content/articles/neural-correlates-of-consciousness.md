@@ -1,6 +1,7 @@
 ---
 title: Neural correlates of consciousness
 type: science
+wikipedia: "Neural correlates of consciousness"
 summary: The minimal brain activity that is enough for a specific conscious experience. The search for these correlates, launched by Francis Crick and Christof Koch around 1990, turned consciousness into a mainstream topic in neuroscience.
 traditions: [Consciousness science]
 era: 1990–present

@@ -1,6 +1,7 @@
 ---
 title: Advaita Vedānta
 type: tradition
+wikipedia: "Advaita Vedanta"
 summary: A school of Hindu philosophy, systematised by Śaṅkara around the 8th century CE, which teaches that the true self (ātman) is identical with the one ultimate reality (Brahman) and that the world of separate things is an appearance.
 traditions: [Vedānta, Hinduism]
 era: Classical systematisation c. 8th century CE; roots in the Upanishads

@@ -1,6 +1,7 @@
 ---
 title: Plotinus
 type: person
+wikipedia: "Plotinus"
 summary: Greek-speaking philosopher of the 3rd century CE, founder of Neoplatonism, who taught that all things come from the One and that the soul can return to it through contemplation.
 traditions: [Neoplatonism, Platonism]
 era: c. 204/5–270 CE

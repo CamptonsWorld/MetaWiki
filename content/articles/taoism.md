@@ -1,6 +1,7 @@
 ---
 title: Taoism
 type: tradition
+wikipedia: "Taoism"
 summary: A Chinese philosophical and religious tradition centred on the Dao, the nameless way underlying all things, and on living in harmony with it through simplicity, spontaneity and cultivation of the body and spirit.
 traditions: [Daoism]
 era: Warring States period (5th–3rd centuries BCE) to the present

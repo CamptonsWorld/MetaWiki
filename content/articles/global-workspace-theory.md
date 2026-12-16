@@ -1,6 +1,7 @@
 ---
 title: Global workspace theory
 type: science
+wikipedia: "Global workspace theory"
 summary: A leading scientific theory proposing that consciousness arises when information is broadcast across a brain-wide "workspace", making it available to memory, language, reasoning and action at once.
 traditions: [Consciousness science]
 era: 1988–present

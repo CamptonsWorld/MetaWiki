@@ -1,6 +1,7 @@
 ---
 title: Carl Jung
 type: person
+wikipedia: "Carl Jung"
 summary: Swiss psychiatrist (1875–1961) who founded analytical psychology and introduced ideas such as the collective unconscious, archetypes, the shadow and individuation, giving religious symbols a central place in the study of the psyche.
 traditions: [Analytical psychology]
 era: 1875–1961

@@ -1,6 +1,7 @@
 ---
 title: Integrated information theory
 type: science
+wikipedia: "Integrated information theory"
 summary: 'A mathematical theory, developed by the neuroscientist Giulio Tononi, that identifies consciousness with integrated information (Φ, "phi"): how much a system''s whole is more than the sum of its parts. It is influential and highly contested.'
 traditions: [Consciousness science]
 era: 2004–present

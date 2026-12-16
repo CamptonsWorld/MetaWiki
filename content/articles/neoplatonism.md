@@ -1,6 +1,7 @@
 ---
 title: Neoplatonism
 type: tradition
+wikipedia: "Neoplatonism"
 summary: The final great school of ancient Greek philosophy, founded by Plotinus in the 3rd century CE, which taught that all reality flows from a single ineffable source, the One, and that the soul can return to it.
 traditions: [Neoplatonism, Platonism, Greek philosophy]
 era: 3rd–6th centuries CE, with later revivals

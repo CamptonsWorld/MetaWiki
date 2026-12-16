@@ -1,6 +1,7 @@
 ---
 title: Hermeticism
 type: tradition
+wikipedia: "Hermeticism"
 summary: A religious and philosophical tradition based on Greek and Latin writings attributed to Hermes Trismegistus, composed in Roman Egypt and later revived as a major current of Renaissance and modern esotericism.
 traditions: [Hermeticism, Western esotericism]
 era: Roman Egypt (c. 1st–3rd centuries CE); revived from 1463
