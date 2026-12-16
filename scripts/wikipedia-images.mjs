@@ -27,7 +27,7 @@ const HEADERS = { 'User-Agent': 'MetaWikiImageSync/1.0 (https://github.com/Campt
 const REUSABLE = /^(public domain|pdm?\b|pdm?-|cc0|cc[ -]by(-sa)?[ -]\d)/i;
 const VERSION = 2; // bump to re-download every image, e.g. after changing how they are processed
 // Small interface pictures that appear on many pages and never represent the topic.
-const NOT_A_PICTURE = /(icon|logo|commons-|wikt|wikiquote|wikisource|wikibooks|wikiversity|wikidata|wikinews|wikivoyage|portal|edit-clear|question_book|ambox|padlock|flag_of|disambig|crystal_clear|nuvola|text-x|folder|loudspeaker|speaker|\.og[ga]$|\.webm$|\.mid$)/i;
+const NOT_A_PICTURE = /(icon|logo|flag|seal_of|emblem_of|coat_of_arms|commons-|wikt|wikiquote|wikisource|wikibooks|wikiversity|wikidata|wikinews|wikivoyage|portal|edit-clear|question_book|ambox|padlock|flag_of|disambig|crystal_clear|nuvola|text-x|folder|loudspeaker|speaker|\.og[ga]$|\.webm$|\.mid$)/i;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -114,9 +114,10 @@ async function pageBodyImages(title) {
     const file = decodeURIComponent(m[1]);
     if (NOT_A_PICTURE.test(file) || files.includes(file)) continue;
     files.push(file);
-    if (files.length >= 8) break;
+    if (files.length >= 10) break;
   }
-  return files;
+  // Prefer photographs and paintings: drawings in SVG are usually sidebar symbols.
+  return [...files.filter((f) => !/\.svg$/i.test(f)), ...files.filter((f) => /\.svg$/i.test(f))];
 }
 
 async function suggestions(title) {
