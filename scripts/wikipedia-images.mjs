@@ -3,8 +3,9 @@
  * Fetches the lead image Wikipedia shows for each article, with its author and licence.
  *
  * For every article with a `wikipedia:` title in its frontmatter, this asks English Wikipedia
- * for the page's free lead image (the same picture Wikipedia uses in previews and search), or
- * uses the article's `image:` override (a Wikimedia Commons file name). It keeps only images
+ * for the page's free lead image (the same picture Wikipedia uses in previews and search). If the
+ * page has none, it takes the first sizeable free image shown on the page. An article can name
+ * its own Commons file with `image:` instead. It keeps only images
  * under a licence MetaWiki can reuse (public domain, CC0, CC BY or CC BY-SA), saves a 960px copy
  * in public/images/wiki/, and writes the credits to content/images.json.
  *
@@ -23,7 +24,10 @@ const OUT_DIR = path.join(ROOT, 'public', 'images', 'wiki');
 const API = 'https://en.wikipedia.org/w/api.php';
 const WIDTH = 960; // one of Wikimedia's standard thumbnail steps
 const HEADERS = { 'User-Agent': 'MetaWikiImageSync/1.0 (https://github.com/CamptonsWorld/MetaWiki)' };
-const REUSABLE = /^(public domain|pd\b|pd-|cc0|cc[ -]by(-sa)?[ -]\d)/i;
+const REUSABLE = /^(public domain|pdm?\b|pdm?-|cc0|cc[ -]by(-sa)?[ -]\d)/i;
+const VERSION = 2; // bump to re-download every image, e.g. after changing how they are processed
+// Small interface pictures that appear on many pages and never represent the topic.
+const NOT_A_PICTURE = /(icon|logo|commons-|wikt|wikiquote|wikisource|wikibooks|wikiversity|wikidata|wikinews|wikivoyage|portal|edit-clear|question_book|ambox|padlock|flag_of|disambig|crystal_clear|nuvola|text-x|folder|loudspeaker|speaker|\.og[ga]$|\.webm$|\.mid$)/i;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -93,6 +97,30 @@ async function pageImages(titles) {
   return out;
 }
 
+/** The free images shown in a Wikipedia article, in the order a reader sees them. */
+async function pageBodyImages(title) {
+  const data = await api({ action: 'parse', page: title, prop: 'text', redirects: '1', disableeditsection: '1', disabletoc: '1' });
+  const html = data.parse?.text ?? '';
+  const files = [];
+  for (const tag of html.match(/<img\b[^>]*>/g) ?? []) {
+    const src = tag.match(/\ssrc="([^"]+)"/)?.[1] ?? '';
+    const width = Number(tag.match(/\swidth="(\d+)"/)?.[1] ?? 0);
+    const height = Number(tag.match(/\sheight="(\d+)"/)?.[1] ?? 0);
+    const m = src.match(/upload\.wikimedia\.org\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/);
+    if (!m || width < 120 || height < 80) continue; // not on Commons (often non-free), or a small icon
+    const file = decodeURIComponent(m[1]);
+    if (NOT_A_PICTURE.test(file) || files.includes(file)) continue;
+    files.push(file);
+    if (files.length >= 8) break;
+  }
+  return files;
+}
+
+async function suggestions(title) {
+  const data = await api({ action: 'query', list: 'search', srsearch: title, srlimit: '3', srprop: '' });
+  return (data.query?.search ?? []).map((r) => r.title);
+}
+
 async function imageInfo(files) {
   const out = new Map();
   for (let i = 0; i < files.length; i += 40) {
@@ -127,36 +155,60 @@ async function main() {
   const report = [];
   for (const a of articles) {
     const page = a.wikipedia ? pages.get(a.wikipedia) : null;
-    if (a.wikipedia && (!page || page.missing)) report.push(`✗ ${a.slug}: no Wikipedia page called "${a.wikipedia}"`);
-    const file = (a.image ?? page?.file ?? '').replace(/^File:/, '').replace(/ /g, '_');
-    if (!file) {
-      report.push(`– ${a.slug}: Wikipedia has no free lead image; the generated thumbnail stays`);
+    if (a.wikipedia && (!page || page.missing)) {
+      const near = await suggestions(a.wikipedia);
+      report.push(`✗ ${a.slug}: no Wikipedia page called "${a.wikipedia}"${near.length ? ` (did you mean: ${near.join(', ')}?)` : ''}`);
+    }
+    const norm = (f) => f.replace(/^File:/, '').replace(/ /g, '_');
+    let candidates = [];
+    let chosen = 'wikipedia-lead-image';
+    if (a.image) {
+      candidates = [norm(a.image)];
+      chosen = 'editor';
+    } else if (page?.file) {
+      candidates = [norm(page.file)];
+    } else if (page && !page.missing) {
+      candidates = (await pageBodyImages(page.title)).map(norm);
+      chosen = 'wikipedia-page-image';
+    }
+    if (!candidates.length) {
+      report.push(`– ${a.slug}: no free image on Wikipedia; the generated thumbnail stays`);
       continue;
     }
-    wanted.set(a.slug, { article: a, page, file });
+    wanted.set(a.slug, { article: a, page, candidates, chosen });
   }
 
-  const infos = await imageInfo([...new Set([...wanted.values()].map((w) => w.file))]);
+  const infos = await imageInfo([...new Set([...wanted.values()].flatMap((w) => w.candidates))]);
   const manifest = {};
-  for (const [slug, { article, page, file }] of wanted) {
-    const info = infos.get(file) ?? infos.get(file.replace(/_/g, ' '));
-    if (!info) {
-      report.push(`✗ ${slug}: could not read File:${file}`);
+  for (const [slug, { article, page, candidates, chosen }] of wanted) {
+    let pick = null;
+    const refused = [];
+    for (const file of candidates) {
+      const info = infos.get(file) ?? infos.get(file.replace(/_/g, ' '));
+      if (!info) continue;
+      const meta = Object.fromEntries(Object.entries(info.extmetadata ?? {}).map(([k, v]) => [k, v?.value]));
+      const licence = plain(meta.LicenseShortName);
+      if (meta.NonFree || !REUSABLE.test(licence)) {
+        refused.push(`File:${file} is "${licence || 'unknown licence'}"`);
+        continue;
+      }
+      // From the page body, skip anything too small to be a real picture.
+      if (chosen === 'wikipedia-page-image' && (info.width < 300 || info.height < 200)) continue;
+      pick = { file, info, meta, licence };
+      break;
+    }
+    if (!pick) {
+      report.push(`✗ ${slug}: ${refused.length ? `${refused.join('; ')}, which MetaWiki can't reuse` : 'no usable image found'}`);
       continue;
     }
-    const meta = Object.fromEntries(Object.entries(info.extmetadata ?? {}).map(([k, v]) => [k, v?.value]));
-    const licence = plain(meta.LicenseShortName);
-    if (meta.NonFree || !REUSABLE.test(licence)) {
-      report.push(`✗ ${slug}: File:${file} is "${licence || 'unknown licence'}", which MetaWiki can't reuse`);
-      continue;
-    }
+    const { file, info, meta, licence } = pick;
     const target = path.join(OUT_DIR, `${slug}.jpg`);
     const prev = previous[slug];
     let width = prev?.width;
     let height = prev?.height;
-    if (!prev || prev.file !== file || !fs.existsSync(target)) {
+    if (!prev || prev.file !== file || prev.v !== VERSION || !fs.existsSync(target)) {
       const bytes = await get(info.thumburl ?? info.url, 'buffer');
-      const img = sharp(bytes, { pages: 1 }).rotate().resize({ width: WIDTH, withoutEnlargement: true }).flatten({ background: '#0b0b12' });
+      const img = sharp(bytes, { pages: 1 }).rotate().resize({ width: WIDTH, withoutEnlargement: true }).flatten({ background: '#ffffff' });
       const out = await img.jpeg({ quality: 80, progressive: true, mozjpeg: true }).toFile(target);
       width = out.width;
       height = out.height;
@@ -164,6 +216,7 @@ async function main() {
     }
     const description = plain(meta.ImageDescription);
     manifest[slug] = {
+      v: VERSION,
       src: `/images/wiki/${slug}.jpg`,
       width,
       height,
@@ -175,9 +228,9 @@ async function main() {
       licenceUrl: meta.LicenseUrl || null,
       attributionRequired: String(meta.AttributionRequired) === 'true',
       wikipedia: page?.url ?? null,
-      chosen: article.image ? 'editor' : 'wikipedia-lead-image',
+      chosen,
     };
-    report.push(`✓ ${slug}: File:${file} (${licence})`);
+    report.push(`✓ ${slug}: File:${file} (${licence}${chosen === 'wikipedia-page-image' ? ', first picture on the page' : ''})`);
   }
 
   // Remove images for articles that no longer use one.

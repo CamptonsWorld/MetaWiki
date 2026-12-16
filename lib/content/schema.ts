@@ -86,6 +86,7 @@ export type ArticleFrontmatter = z.infer<typeof articleFrontmatterSchema>;
 
 /** One entry of content/images.json, written by scripts/wikipedia-images.mjs. */
 export const wikiImageSchema = z.object({
+  v: z.number().int().optional(),
   src: z.string().regex(/^\/images\/wiki\/[a-z0-9-]+\.jpg$/),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
@@ -97,7 +98,8 @@ export const wikiImageSchema = z.object({
   licenceUrl: z.url().nullable(),
   attributionRequired: z.boolean(),
   wikipedia: z.url().nullable(),
-  chosen: z.enum(['editor', 'wikipedia-lead-image']),
+  /** editor: named in the article; lead image: Wikipedia's own preview image; page image: the first picture on the Wikipedia page. */
+  chosen: z.enum(['editor', 'wikipedia-lead-image', 'wikipedia-page-image']),
 });
 export type WikiImage = z.infer<typeof wikiImageSchema>;
 export const wikiImagesSchema = z.record(z.string(), wikiImageSchema);
