@@ -108,7 +108,8 @@ async function pageBodyImages(title) {
     const src = tag.match(/\ssrc="([^"]+)"/)?.[1] ?? '';
     const width = Number(tag.match(/\swidth="(\d+)"/)?.[1] ?? 0);
     const height = Number(tag.match(/\sheight="(\d+)"/)?.[1] ?? 0);
-    const m = src.match(/upload\.wikimedia\.org\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/);
+    // Wikimedia serves page images from upload.wikimedia.org or thumb.wikimedia.org, with tracking parameters.
+    const m = src.match(/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)/);
     if (!m || width < 120 || height < 80) continue; // not on Commons (often non-free), or a small icon
     const file = decodeURIComponent(m[1]);
     if (NOT_A_PICTURE.test(file) || files.includes(file)) continue;
