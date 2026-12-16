@@ -1,5 +1,6 @@
 {
   "advaita-vedanta": {
+    "v": 2,
     "src": "/images/wiki/advaita-vedanta.jpg",
     "width": 960,
     "height": 1355,
@@ -13,7 +14,23 @@
     "wikipedia": "https://en.wikipedia.org/wiki/Advaita_Vedanta",
     "chosen": "wikipedia-lead-image"
   },
+  "carl-jung": {
+    "v": 2,
+    "src": "/images/wiki/carl-jung.jpg",
+    "width": 960,
+    "height": 1184,
+    "alt": "Carl Jung, from Wikipedia",
+    "file": "ETH-BIB-Jung,_Carl_Gustav_(1875-1961)-Portrait-Portr_14163_(cropped).tif",
+    "fileUrl": "https://commons.wikimedia.org/wiki/File:ETH-BIB-Jung,_Carl_Gustav_(1875-1961)-Portrait-Portr_14163_(cropped).tif",
+    "artist": "Unbekannt",
+    "licence": "PDM-owner",
+    "licenceUrl": null,
+    "attributionRequired": false,
+    "wikipedia": "https://en.wikipedia.org/wiki/Carl_Jung",
+    "chosen": "wikipedia-lead-image"
+  },
   "hard-problem-of-consciousness": {
+    "v": 2,
     "src": "/images/wiki/hard-problem-of-consciousness.jpg",
     "width": 500,
     "height": 333,
@@ -28,6 +45,7 @@
     "chosen": "wikipedia-lead-image"
   },
   "hermeticism": {
+    "v": 2,
     "src": "/images/wiki/hermeticism.jpg",
     "width": 960,
     "height": 1239,
@@ -42,6 +60,7 @@
     "chosen": "wikipedia-lead-image"
   },
   "integrated-information-theory": {
+    "v": 2,
     "src": "/images/wiki/integrated-information-theory.jpg",
     "width": 960,
     "height": 912,
@@ -56,6 +75,7 @@
     "chosen": "wikipedia-lead-image"
   },
   "neoplatonism": {
+    "v": 2,
     "src": "/images/wiki/neoplatonism.jpg",
     "width": 573,
     "height": 400,
@@ -70,6 +90,7 @@
     "chosen": "wikipedia-lead-image"
   },
   "neural-correlates-of-consciousness": {
+    "v": 2,
     "src": "/images/wiki/neural-correlates-of-consciousness.jpg",
     "width": 907,
     "height": 320,
@@ -84,6 +105,7 @@
     "chosen": "wikipedia-lead-image"
   },
   "plotinus": {
+    "v": 2,
     "src": "/images/wiki/plotinus.jpg",
     "width": 569,
     "height": 681,
@@ -98,6 +120,7 @@
     "chosen": "wikipedia-lead-image"
   },
   "self-inquiry": {
+    "v": 2,
     "src": "/images/wiki/self-inquiry.jpg",
     "width": 676,
     "height": 1000,
@@ -112,6 +135,7 @@
     "chosen": "wikipedia-lead-image"
   },
   "tao-te-ching": {
+    "v": 2,
     "src": "/images/wiki/tao-te-ching.jpg",
     "width": 453,
     "height": 1000,
@@ -126,6 +150,7 @@
     "chosen": "wikipedia-lead-image"
   },
   "taoism": {
+    "v": 2,
     "src": "/images/wiki/taoism.jpg",
     "width": 960,
     "height": 608,
@@ -140,6 +165,7 @@
     "chosen": "wikipedia-lead-image"
   },
   "tree-of-life": {
+    "v": 2,
     "src": "/images/wiki/tree-of-life.jpg",
     "width": 539,
     "height": 1100,
