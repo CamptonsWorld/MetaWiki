@@ -1,6 +1,7 @@
 ---
 title: Plato's Theory of Forms
 type: concept
+wikipedia: "Theory of forms"
 summary: Plato's teaching that behind the changing world we perceive stand eternal, perfect patterns, the Forms, which are more real than their copies and can be known only by the mind.
 traditions: [Platonism, Greek philosophy]
 era: Classical Greece, 4th century BCE
@@ -14,6 +15,7 @@ facts:
     value: Phaedo, Republic, Symposium, Parmenides, Timaeus
   - label: Central image
     value: The allegory of the cave
+spectrum: 400
 status: draft
 updated: 2026-12-16
 sources:

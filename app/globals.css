@@ -5,6 +5,8 @@
 @theme {
   --font-heading: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  /* The original site's hero face: Apple's system font where it exists, and Inter, its open-source twin, everywhere else. */
+  --font-display: -apple-system, BlinkMacSystemFont, 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
   --color-bg: var(--mw-bg);
   --color-surface: var(--mw-surface);
   --color-surface-2: var(--mw-surface-2);
@@ -15,6 +17,7 @@
   --color-line-strong: var(--mw-line-strong);
   --color-accent: var(--mw-accent);
   --color-history: var(--mw-history);
+  --color-evidence: var(--mw-evidence);
   --color-teaching: var(--mw-teaching);
   --color-interpretation: var(--mw-interpretation);
   --color-speculative: var(--mw-speculative);
@@ -33,6 +36,7 @@
   --mw-line-strong: rgba(255, 255, 255, 0.28);
   --mw-accent: #ffffff;
   --mw-history: #93c5fd;
+  --mw-evidence: #6ee7b7;
   --mw-teaching: #fcd34d;
   --mw-interpretation: #c4b5fd;
   --mw-speculative: #fda4af;
@@ -53,6 +57,7 @@
   --mw-line-strong: rgba(15, 23, 42, 0.3);
   --mw-accent: #0f172a;
   --mw-history: #1d4ed8;
+  --mw-evidence: #047857;
   --mw-teaching: #a16207;
   --mw-interpretation: #6d28d9;
   --mw-speculative: #be123c;
@@ -184,6 +189,7 @@ li.claim {
   padding-left: 1rem;
 }
 .claim-history { --claim-color: var(--mw-history); }
+.claim-evidence { --claim-color: var(--mw-evidence); }
 .claim-teaching { --claim-color: var(--mw-teaching); }
 .claim-interpretation { --claim-color: var(--mw-interpretation); }
 .claim-speculative { --claim-color: var(--mw-speculative); }
@@ -210,15 +216,119 @@ li.claim {
 }
 
 /* ---------- Background ---------- */
+/* The mandala is centred on whatever holds it (the home page logo), and fades out at its edge. */
 .sacred-geometry {
-  position: fixed;
+  position: absolute;
+  left: 50%;
   top: 50%;
-  width: min(52vw, 640px);
-  height: auto;
-  transform: translateY(-50%);
+  width: min(150vw, 720px);
+  height: min(150vw, 720px);
+  translate: -50% -50%;
   pointer-events: none;
-  z-index: 0;
   stroke: var(--mw-geometry);
+  mask-image: radial-gradient(circle, #000 45%, transparent 72%);
+}
+
+/* ---------- Hero title: the original MetaWiki lettering ---------- */
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow:
+    0 1px 0 #ffffff,
+    0 2px 0 #cbd5e1,
+    0 3px 0 #94a3b8,
+    0 4px 0 #475569,
+    0 6px 14px rgba(0, 0, 0, 0.95),
+    0 12px 35px rgba(0, 0, 0, 0.9),
+    0 0 50px rgba(255, 255, 255, 0.4);
+}
+[data-theme='light'] .hero-title {
+  color: #0f172a;
+  text-shadow:
+    0 1px 0 #334155,
+    0 2px 0 #64748b,
+    0 3px 0 #94a3b8,
+    0 12px 30px rgba(15, 23, 42, 0.18);
+}
+.hero-sub {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: #cbd5e1;
+}
+[data-theme='light'] .hero-sub {
+  color: #334155;
+}
+
+/* Text laid over a photograph stays white in both themes. */
+.on-photo-side {
+  background: linear-gradient(to right, rgba(3, 3, 8, 0.95) 0%, rgba(3, 3, 8, 0.8) 42%, rgba(3, 3, 8, 0.15) 70%, transparent 100%);
+}
+.on-photo {
+  background: linear-gradient(to top, rgba(3, 3, 8, 0.94) 0%, rgba(3, 3, 8, 0.72) 38%, rgba(3, 3, 8, 0.1) 72%, transparent 100%);
+}
+.aurora {
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 70vh;
+  background:
+    radial-gradient(40% 60% at 20% 30%, color-mix(in srgb, #22d3ee 16%, transparent), transparent 70%),
+    radial-gradient(35% 55% at 80% 20%, color-mix(in srgb, #a78bfa 18%, transparent), transparent 70%),
+    radial-gradient(30% 50% at 50% 0%, color-mix(in srgb, #f59e0b 10%, transparent), transparent 70%);
+  opacity: var(--mw-aurora, 0.9);
+  filter: blur(20px);
+}
+[data-theme='light'] {
+  --mw-aurora: 0.55;
+}
+
+/* ---------- The consciousness spectrum (Hawkins levels 20–700) ---------- */
+:root {
+  --spectrum: linear-gradient(90deg, #7f1d1d, #b91c1c, #ea580c, #f59e0b, #facc15, #a3e635, #4ade80, #2dd4bf, #22d3ee, #60a5fa, #818cf8, #a78bfa, #e9d5ff);
+}
+.spectrum-line {
+  height: 2px;
+  background: var(--spectrum);
+  opacity: 0.85;
+}
+.spectrum-text {
+  background: linear-gradient(90deg, #f59e0b, #4ade80 30%, #22d3ee 55%, #818cf8 80%, #e9d5ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme='light'] .spectrum-text {
+  background: linear-gradient(90deg, #c2410c, #15803d 30%, #0e7490 55%, #4338ca 80%, #7c3aed);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+/* Cards pick up the colour of their level on hover: set --lvl inline. */
+.lvl-card {
+  transition: border-color 0.25s, box-shadow 0.25s, translate 0.25s;
+}
+.lvl-card:hover {
+  border-color: color-mix(in srgb, var(--lvl, #ffffff) 55%, transparent);
+  box-shadow: 0 10px 40px -12px color-mix(in srgb, var(--lvl, #ffffff) 45%, transparent);
+  translate: 0 -2px;
+}
+.lvl-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--lvl);
+  box-shadow: 0 0 10px var(--lvl);
+}
+.orb-ring {
+  background: conic-gradient(from 200deg, #f59e0b, #4ade80, #22d3ee, #818cf8, #e9d5ff, #f59e0b);
+}
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mw-faint);
 }
 
 @media (prefers-reduced-motion: no-preference) {

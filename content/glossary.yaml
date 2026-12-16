@@ -203,3 +203,30 @@
   aliases: [wuwei, non-action, effortless action]
   tradition: Daoism
   see: tao-te-ching
+
+- id: qualia
+  term: Qualia
+  definition: The felt qualities of experience, such as the redness of red or the taste of coffee. A single quality is a quale.
+  aliases: [quale, quality of experience]
+  tradition: Philosophy of mind
+  see: hard-problem-of-consciousness
+
+- id: default-mode-network
+  term: Default mode network
+  definition: A set of brain regions most active during rest, mind-wandering and thinking about oneself. Experienced meditators often show less activity in it.
+  aliases: [DMN, default network]
+  tradition: Consciousness science
+  see: meditation-and-the-brain
+
+- id: phi
+  term: Φ (phi)
+  definition: In integrated information theory, a measure of how much a system as a whole carries information that its parts do not. The theory identifies consciousness with it.
+  aliases: [integrated information, big phi]
+  tradition: Consciousness science
+  see: integrated-information-theory
+
+- id: applied-kinesiology
+  term: Applied kinesiology
+  definition: A practice of judging truth or health by testing whether a muscle stays strong or weakens. Hawkins used it to calibrate his Map of Consciousness; controlled studies find it no better than chance.
+  aliases: [muscle testing, kinesiology]
+  see: david-r-hawkins

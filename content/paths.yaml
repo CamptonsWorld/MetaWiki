@@ -1,0 +1,116 @@
+# Learning paths for the Education area (/learn). Steps are article slugs, read in order.
+# Each path ends with a short quiz; `answer` is the index (from 0) of the correct option.
+- id: what-is-consciousness
+  title: What is consciousness?
+  blurb: The science and philosophy of experience, from the hard problem to the theories being tested today.
+  level: Beginner
+  steps:
+    - slug: hard-problem-of-consciousness
+      note: Start with the question every theory has to face.
+    - slug: neural-correlates-of-consciousness
+      note: How neuroscience turned consciousness into an experiment.
+    - slug: global-workspace-theory
+      note: The idea that consciousness is a brain-wide broadcast.
+    - slug: integrated-information-theory
+      note: A rival theory that starts from experience itself.
+    - slug: panpsychism
+      note: What if experience goes all the way down?
+  quiz:
+    - q: Who named "the hard problem of consciousness"?
+      options: [Thomas Nagel, David Chalmers, Francis Crick, Bernard Baars]
+      answer: 1
+      explain: David Chalmers introduced the term at a 1994 conference in Tucson and set it out in a 1995 paper.
+    - q: In global workspace theory, what makes information conscious?
+      options: [It is stored in long-term memory, It is broadcast across the brain, It reaches the brainstem, It is processed very fast]
+      answer: 1
+      explain: Information becomes conscious when it is globally available to many brain systems at once.
+    - q: What does Φ (phi) measure in integrated information theory?
+      options: [Brain size, Firing speed, How much the whole is more than its parts, The number of neurons]
+      answer: 2
+      explain: Φ measures integrated information, the information a system carries as a whole beyond its parts.
+- id: ancient-roots-of-non-duality
+  title: Ancient roots of non-duality
+  blurb: How Indian and Chinese traditions taught that self and world are not two, and how to practise it.
+  level: Beginner
+  steps:
+    - slug: non-duality
+      note: The big idea, across traditions.
+    - slug: advaita-vedanta
+      note: India's classic school of non-dual philosophy.
+    - slug: self-inquiry
+      note: Ramana Maharshi's direct practice, "Who am I?"
+    - slug: taoism
+      note: The Chinese way of harmony with the Dao.
+    - slug: tao-te-ching
+      note: The short, strange book at the heart of Daoism.
+  quiz:
+    - q: In Advaita Vedānta, ātman (the self) is identical with what?
+      options: [Māyā, Brahman, The body, The mind]
+      answer: 1
+      explain: Advaita teaches that the innermost self is identical with Brahman, the one reality.
+    - q: What question is at the centre of self-inquiry?
+      options: [What should I do?, Why do I suffer?, Who am I?, Where am I going?]
+      answer: 2
+      explain: Ramana Maharshi taught turning attention back to its source by asking "Who am I?"
+    - q: What does wu wei mean?
+      options: [Effortless action, Strict discipline, Ritual purity, Long life]
+      answer: 0
+      explain: Wu wei is often translated as "non-action" or "effortless action", acting in harmony with the Dao.
+- id: mysticism-across-traditions
+  title: Mysticism across traditions
+  blurb: Union with the One in Greek, Islamic, Jewish and esoteric traditions.
+  level: Intermediate
+  steps:
+    - slug: neoplatonism
+      note: The late Greek philosophy of the One and its emanations.
+    - slug: plotinus
+      note: The philosopher who described the soul's ascent.
+    - slug: sufism
+      note: The mystical path of Islam.
+    - slug: tree-of-life
+      note: Kabbalah's map of the divine.
+    - slug: hermeticism
+      note: '"As above, so below."'
+    - slug: gnosticism
+      note: Salvation through knowledge.
+  quiz:
+    - q: In Neoplatonism, everything flows from which first principle?
+      options: [The Demiurge, The One, The World Soul, Matter]
+      answer: 1
+      explain: Plotinus taught that all reality emanates from the One, through Intellect and Soul.
+    - q: What does the Sufi term fanā' refer to?
+      options: [Pilgrimage, Fasting, Passing away of the self in God, Charity]
+      answer: 2
+      explain: Fanā' is the "passing away" or annihilation of the ego-self in God.
+    - q: How many sefirot are on the Kabbalistic Tree of Life?
+      options: ['7', '10', '12', '22']
+      answer: 1
+      explain: The Tree of Life has ten sefirot connected by twenty-two paths.
+- id: psyche-jung-to-meditation-science
+  title: The psyche, from Jung to meditation science
+  blurb: 'Depth psychology meets the modern lab: archetypes, the unconscious and what meditation does to the brain.'
+  level: Intermediate
+  steps:
+    - slug: theory-of-forms
+      note: Plato's eternal patterns, a distant ancestor of the archetypes.
+    - slug: carl-jung
+      note: The psychiatrist who took myth and religion seriously.
+    - slug: collective-unconscious
+      note: Jung's most famous and most debated idea.
+    - slug: meditation-and-the-brain
+      note: What contemplative neuroscience has found, and its limits.
+    - slug: david-r-hawkins
+      note: The Map of Consciousness, read critically.
+  quiz:
+    - q: In Jung's psychology, what is the shadow?
+      options: [The ego, The parts of ourselves we do not acknowledge, A dream symbol of death, The collective unconscious]
+      answer: 1
+      explain: The shadow holds the traits and impulses we deny in ourselves.
+    - q: Which brain network is linked to mind-wandering and is often quieter in experienced meditators?
+      options: [The motor network, The default mode network, The visual network, The salience network]
+      answer: 1
+      explain: Brewer and colleagues (2011) found reduced default mode network activity in experienced meditators.
+    - q: How did Hawkins obtain the numbers on his Map of Consciousness?
+      options: [Brain scans, Questionnaires, Muscle testing, Blood tests]
+      answer: 2
+      explain: He used applied-kinesiology muscle testing, which controlled studies find no better than chance.

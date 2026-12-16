@@ -10,6 +10,8 @@ import {
   type EntryType,
   type GlossaryEntry,
   type PageFrontmatter,
+  type WikiImage,
+  wikiImagesSchema,
 } from './schema';
 import { emptyProblems, normaliseTarget, renderLevels, renderPage, type LinkResolver, type RenderedLevel, type RenderedSection, type RenderProblems } from './markdown';
 
@@ -17,10 +19,11 @@ import { emptyProblems, normaliseTarget, renderLevels, renderPage, type LinkReso
 const ARTICLES_DIR = path.join(process.cwd(), 'content', 'articles');
 const PAGES_DIR = path.join(process.cwd(), 'content', 'pages');
 const GLOSSARY_FILE = path.join(process.cwd(), 'content', 'glossary.yaml');
+const IMAGES_FILE = path.join(process.cwd(), 'content', 'images.json');
 
 const matterOptions = { engines: { yaml: (s: string) => YAML.parse(s) as object } };
 
-export type ArticleMeta = ArticleFrontmatter & { slug: string; readingMinutes: number };
+export type ArticleMeta = ArticleFrontmatter & { slug: string; readingMinutes: number; thumb?: WikiImage };
 export type Article = ArticleMeta & { levels: RenderedLevel[]; problems: RenderProblems; sourcePath: string };
 export type Page = PageFrontmatter & { slug: string; body: RenderedSection; problems: RenderProblems; sourcePath: string };
 
@@ -42,6 +45,12 @@ function readRawArticles(): RawArticle[] {
       }
       return { slug, data: result.data, body: parsed.content, sourcePath: path.relative(process.cwd(), sourcePath) };
     });
+}
+
+/** Wikipedia images and their credits, written by scripts/wikipedia-images.mjs. */
+export function loadWikiImages(): Record<string, WikiImage> {
+  if (!fs.existsSync(IMAGES_FILE)) return {};
+  return wikiImagesSchema.parse(JSON.parse(fs.readFileSync(IMAGES_FILE, 'utf8')));
 }
 
 export function loadGlossary(): GlossaryEntry[] {
@@ -78,6 +87,7 @@ export function loadLibrary(): Library {
   const raw = readRawArticles();
   const glossary = loadGlossary();
   const resolve = buildResolver(raw, glossary);
+  const images = loadWikiImages();
 
   const articles: Article[] = raw.map((r) => {
     let rendered;
@@ -90,6 +100,7 @@ export function loadLibrary(): Library {
     return {
       ...r.data,
       slug: r.slug,
+      thumb: images[r.slug],
       sourcePath: r.sourcePath,
       readingMinutes: Math.max(1, Math.round(words / 220)),
       levels: rendered.levels,
@@ -181,5 +192,5 @@ export function buildSearchIndex(): IndexDoc[] {
 }
 
 export function pageHref(slug: string): string {
-  return slug === 'map-of-consciousness' ? '/lenses/map-of-consciousness' : `/${slug}`;
+  return slug === 'map-of-consciousness' ? '/map' : `/${slug}`;
 }

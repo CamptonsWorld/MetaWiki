@@ -1,6 +1,7 @@
 ---
 title: Sufism
 type: tradition
+wikipedia: "Sufism"
 summary: The mystical dimension of Islam, which seeks direct, loving knowledge of God through remembrance, discipline of the self and the guidance of a teacher, and which produced some of the world's great religious poetry.
 traditions: [Sufism, Islam]
 era: 8th century CE to the present
@@ -15,6 +16,7 @@ facts:
     value: al-Ghazālī, Ibn ʿArabī, Rūmī
   - label: Key practices
     value: Dhikr, the master–disciple bond, spiritual retreat
+spectrum: 500
 status: draft
 updated: 2026-12-16
 sources:

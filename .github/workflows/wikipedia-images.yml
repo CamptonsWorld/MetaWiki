@@ -1,0 +1,45 @@
+name: Wikipedia images
+
+# Fetches each article's Wikipedia lead image and its licence, and commits them
+# (public/images/wiki/ and content/images.json). Runs when articles change on a
+# branch, or by hand from the Actions tab.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - 'content/articles/**'
+      - 'scripts/wikipedia-images.mjs'
+      - '.github/workflows/wikipedia-images.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wikipedia-images-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fetch images and credits from Wikipedia
+        run: npm run images
+      - name: Commit changes
+        run: |
+          git add content/images.json public/images/wiki
+          if git diff --cached --quiet; then
+            echo "Images are up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Wikipedia images and credits"
+          git push

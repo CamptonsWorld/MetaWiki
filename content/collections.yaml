@@ -1,0 +1,20 @@
+# Editor-curated lists shown on the home page. Every entry is an article slug.
+
+# Leading titles: the library's flagship entries, in rank order.
+leading:
+  - hard-problem-of-consciousness
+  - non-duality
+  - theory-of-forms
+  - meditation-and-the-brain
+  - collective-unconscious
+  - tao-te-ching
+  - integrated-information-theory
+
+# Editor picks: shown under "Recommended for you" until a reader has some reading history.
+picks:
+  - self-inquiry
+  - global-workspace-theory
+  - hermeticism
+  - plotinus
+  - panpsychism
+  - sufism

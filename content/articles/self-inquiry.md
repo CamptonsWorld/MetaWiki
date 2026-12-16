@@ -1,6 +1,7 @@
 ---
 title: Self-inquiry
 type: practice
+wikipedia: "Self-enquiry (Ramana Maharshi)"
 summary: A contemplative practice, taught above all by the 20th-century Indian sage Ramana Maharshi, of turning attention back to its source by asking "Who am I?" until the sense of a separate self is seen through.
 traditions: [Vedānta, Hinduism]
 era: Classical roots; modern form 20th century
@@ -16,6 +17,7 @@ facts:
     value: '"Who am I?" (Tamil: Nān Yār?)'
   - label: Difficulty
     value: Simple to begin; traditionally said to deepen over a lifetime
+spectrum: 700
 status: draft
 updated: 2026-12-16
 sources:

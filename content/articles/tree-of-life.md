@@ -1,6 +1,7 @@
 ---
 title: Tree of Life (Kabbalah)
 type: symbol
+wikipedia: "Tree of life (Kabbalah)"
 summary: The central diagram of Jewish Kabbalah, showing the ten sefirot, the attributes through which the infinite God becomes manifest, connected by 22 paths. It was later adopted and reworked in Christian Cabala and Western occultism.
 traditions: [Kabbalah, Judaism, Western esotericism]
 era: Medieval Kabbalah (12th–16th centuries) to the present
@@ -15,6 +16,7 @@ facts:
     value: Sefer Yetzirah, Bahir, Zohar, works of Isaac Luria and his school
   - label: Source of all
     value: Ein Sof, the Infinite
+spectrum: 500
 status: draft
 updated: 2026-12-16
 sources:

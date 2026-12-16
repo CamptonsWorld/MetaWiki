@@ -13,16 +13,17 @@ MetaWiki aims to be the most trustworthy place online to learn about metaphysics
 
 ## Claim labels
 
-Paragraphs in MetaWiki articles carry one of four labels, so you always know what kind of statement you are reading.
+Paragraphs in MetaWiki articles carry one of five labels, so you always know what kind of statement you are reading. This is what lets science and spirituality sit side by side without either being passed off as the other.
 
 | Label | What it means | Example |
 | --- | --- | --- |
 | **Historical record** | Dates, people, texts and events that historians broadly agree on. | The Nag Hammadi codices were found in Egypt in 1945. |
-| **Tradition teaches** | What a tradition holds to be true, reported without endorsing or dismissing it. | Advaita Vedānta teaches that the self is identical with Brahman. |
+| **Research finding** | What controlled studies or careful observation have found, with the strength of the evidence stated. | Experienced meditators showed less default mode network activity in a 2011 brain-imaging study. |
+| **Teaching** | What a tradition, teacher or school of thought holds to be true, reported without endorsing or dismissing it. | Advaita Vedānta teaches that the self is identical with Brahman. |
 | **Interpretation** | How scholars or later thinkers read the material. Reasonable people disagree. | Some scholars see Gnostic influence in early Kabbalah. |
 | **Speculative** | Contested, fringe or untestable claims, including modern syntheses. | Claims that quantum physics proves non-duality. |
 
-A "Tradition teaches" label is not a judgement that the teaching is false. It simply tells you whose voice you are hearing.
+A "Teaching" label is not a judgement that the teaching is false, and a "Research finding" label is not a claim that the question is closed. Each simply tells you whose voice you are hearing and what kind of support stands behind it.
 
 ## Three reading levels
 
@@ -49,4 +50,4 @@ Every article has a **Suggest an edit** link. It opens the article's text on Git
 
 ## Perspectives and lenses
 
-Some frameworks, such as David R. Hawkins' [Map of Consciousness](/lenses/map-of-consciousness), are popular in modern spirituality but are not accepted by science. MetaWiki explains them as optional lenses on their own pages, with their status made clear, rather than applying them to every article.
+Some frameworks, such as David R. Hawkins' [Map of Consciousness](/map), are popular in modern spirituality but are not accepted by science. MetaWiki uses the Map's levels as a design language and a thematic lens: each article may carry an editor's placement on the spectrum, with a note explaining it, and a link to the explainer. A placement is never presented as a measurement, and readers can challenge it like any other edit. Science articles are placed by theme, never by how true they are.

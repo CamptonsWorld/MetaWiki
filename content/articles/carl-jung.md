@@ -1,6 +1,7 @@
 ---
 title: Carl Jung
 type: person
+wikipedia: "Carl Jung"
 summary: Swiss psychiatrist (1875–1961) who founded analytical psychology and introduced ideas such as the collective unconscious, archetypes, the shadow and individuation, giving religious symbols a central place in the study of the psyche.
 traditions: [Analytical psychology]
 era: 1875–1961
@@ -15,6 +16,7 @@ facts:
     value: Analytical psychology, archetypes, introversion and extraversion
   - label: Key works
     value: Psychological Types (1921), The Red Book (published 2009), Memories, Dreams, Reflections (1962)
+spectrum: 350
 status: draft
 updated: 2026-12-16
 sources:

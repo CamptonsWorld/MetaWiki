@@ -1,0 +1,156 @@
+# Daily practices: short exercises from contemplative traditions and psychology.
+# `toward` names the level on the Map of Consciousness the practice is traditionally said to cultivate (a lens, not a promise).
+# `evidence`: studied (tested in controlled research), emerging (some early research), traditional (taught by a tradition, little research).
+- id: breath-counting
+  title: Count ten breaths
+  minutes: 5
+  origin: Zen and Theravāda Buddhism
+  toward: Neutrality
+  evidence: studied
+  summary: A simple concentration practice that steadies a busy mind.
+  steps:
+    - Sit upright and let your eyes rest half closed.
+    - Count each out-breath silently, from one to ten.
+    - If you lose count or pass ten, notice it kindly and start again at one.
+    - Continue for five minutes. Losing count is part of the practice, not a failure.
+  article: meditation-and-the-brain
+- id: name-it
+  title: Name the feeling
+  minutes: 2
+  origin: Psychology (affect labelling) and mindfulness
+  from: Fear
+  toward: Courage
+  evidence: studied
+  summary: Putting a feeling into words tends to calm the brain's alarm response.
+  steps:
+    - Pause when a strong feeling arises.
+    - Say silently, in a few words, what it is, for example "this is fear" or "anger is here".
+    - Notice where you feel it in the body.
+    - Breathe out slowly and let the label rest there without analysing it.
+  article: meditation-and-the-brain
+- id: loving-kindness
+  title: Loving-kindness (mettā)
+  minutes: 10
+  origin: Buddhism
+  toward: Love
+  evidence: studied
+  summary: Wishing well to yourself and others, in widening circles.
+  steps:
+    - Bring to mind someone who loves you easily, and silently wish, "May you be happy. May you be well. May you be at peace."
+    - Offer the same wishes to yourself.
+    - Then to a neutral person, a difficult person, and finally to all beings.
+    - When a phrase feels empty, simply return to the person's face and your intention.
+- id: who-am-i
+  title: Ask "Who am I?"
+  minutes: 10
+  origin: Advaita Vedānta (Ramana Maharshi)
+  toward: Peace
+  evidence: traditional
+  summary: Turn attention back toward the one who is aware.
+  steps:
+    - Sit comfortably and let your attention settle.
+    - When a thought arises, ask, "To whom does this arise?" The answer is "to me".
+    - Ask, "Who am I?" Do not answer with words. Turn toward the sense of "I" itself.
+    - Rest there. When attention wanders, ask again, gently.
+  article: self-inquiry
+- id: three-good-things
+  title: Three good things
+  minutes: 5
+  origin: Positive psychology
+  from: Desire
+  toward: Acceptance
+  evidence: studied
+  summary: An evening gratitude exercise tested in randomised trials.
+  steps:
+    - Before sleep, write down three things that went well today.
+    - Beside each, write one line on why it happened.
+    - Notice any small feeling of warmth before moving on.
+- id: body-scan
+  title: Body scan
+  minutes: 10
+  origin: Mindfulness-based stress reduction, drawing on Buddhist practice
+  toward: Neutrality
+  evidence: studied
+  summary: Move attention slowly through the body, noticing without fixing.
+  steps:
+    - Lie or sit comfortably and feel the weight of your body.
+    - Bring attention to your feet, then move slowly upward through each part of the body.
+    - Notice sensations, including numbness or tension, without trying to change them.
+    - Finish with a sense of the whole body breathing.
+- id: letting-go
+  title: Letting go
+  minutes: 5
+  origin: David R. Hawkins, drawing on surrender teachings
+  from: Grief
+  toward: Acceptance
+  evidence: traditional
+  summary: Allow a feeling fully, without resisting, judging or acting on it, until it loses its charge.
+  steps:
+    - Notice a feeling that is present now.
+    - Drop the story about it and feel the raw sensation.
+    - Let it be as big as it wants to be. Do not push it away or hold on to it.
+    - Stay with it until it changes by itself, then notice what remains.
+  article: david-r-hawkins
+- id: evening-review
+  title: Evening review
+  minutes: 5
+  origin: Pythagorean and Stoic philosophy (Seneca)
+  toward: Reason
+  evidence: traditional
+  summary: An honest, kind look back over the day.
+  steps:
+    - At day's end, replay the day briefly, from morning to now.
+    - Ask, "What did I do well? Where did I fall short? What did I leave undone?"
+    - Resolve one small thing for tomorrow. Then let the day go.
+  article: theory-of-forms
+- id: aimless-walk
+  title: An aimless walk
+  minutes: 10
+  origin: Daoism (wu wei) and walking meditation
+  toward: Peace
+  evidence: traditional
+  summary: Walk slowly with no destination, letting the body lead.
+  steps:
+    - Walk at half your usual pace, with no goal.
+    - Feel each foot meet the ground.
+    - When you notice you are hurrying or planning, slow down again.
+    - Let sights and sounds come to you instead of reaching for them.
+  article: taoism
+- id: remembrance
+  title: Remembrance (dhikr)
+  minutes: 5
+  origin: Sufism
+  toward: Love
+  evidence: traditional
+  summary: Repeat a sacred word or phrase with the breath, softly and with feeling.
+  steps:
+    - Choose a word or phrase that is meaningful to you.
+    - Repeat it quietly or silently, in time with the breath.
+    - Let the repetition move from the lips to the heart.
+    - End by sitting in silence for a minute.
+  article: sufism
+- id: coherent-breathing
+  title: Slow coherent breathing
+  minutes: 5
+  origin: Heart-rate variability research, echoing yogic breath control
+  from: Fear
+  toward: Neutrality
+  evidence: studied
+  summary: Breathe at about five and a half breaths a minute. Use the breath pacer widget to keep time.
+  steps:
+    - Breathe in gently through the nose for about five and a half seconds.
+    - Breathe out for the same time, without straining.
+    - Keep the breath soft and quiet for five minutes.
+- id: open-awareness
+  title: Rest as awareness
+  minutes: 10
+  origin: Non-dual traditions (Dzogchen, Advaita)
+  toward: Joy
+  evidence: emerging
+  summary: Let attention open until it includes everything, including the one attending.
+  steps:
+    - Sit and let sounds, sensations and thoughts come and go.
+    - Do not focus on any one of them. Notice the space they appear in.
+    - Ask, "Is awareness itself here?" Rest in whatever answer is felt.
+    - If you get lost in thought, notice that awareness was here all along.
+  article: non-duality

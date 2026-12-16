@@ -1,6 +1,7 @@
 ---
 title: Gnosticism
 type: tradition
+wikipedia: "Gnosticism"
 summary: A modern umbrella term for a range of early Christian and related movements of the 2nd and 3rd centuries CE that taught salvation through gnosis, saving knowledge of a hidden God beyond the creator of this world.
 traditions: [Gnosticism, Early Christianity]
 era: 2nd–4th centuries CE
@@ -15,6 +16,7 @@ facts:
     value: Valentinus, Basilides
   - label: Key terms
     value: Gnosis, Demiurge, archons, aeons, Pleroma, Sophia
+spectrum: 400
 status: draft
 updated: 2026-12-16
 sources:
