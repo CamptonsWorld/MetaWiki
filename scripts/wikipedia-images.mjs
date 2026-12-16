@@ -50,12 +50,14 @@ const api = (params) => get(`${API}?${new URLSearchParams({ format: 'json', form
 function plain(html = '') {
   return String(html)
     .replace(/<br\s*\/?>/gi, ' ')
-    .replace(/<[^>]+>/g, '')
+    .replace(/<[^>]+>/g, ' ')
     .replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"')
     .replace(/&#0?39;/g, "'")
     .replace(/&nbsp;/g, ' ')
     .replace(/\s+/g, ' ')
+    .replace(/ ([,.;:)])/g, '$1')
+    .replace(/\( /g, '(')
     .trim();
 }
 
@@ -243,7 +245,8 @@ async function main() {
       alt: description ? description.slice(0, 180) : `${article.title}, from Wikipedia`,
       file,
       fileUrl: info.descriptionurl,
-      artist: plain(meta.Artist) || plain(meta.Credit) || 'Unknown author',
+      // Commons often adds a hidden "Unknown author" after the visible name.
+      artist: (plain(meta.Artist) || plain(meta.Credit) || 'Unknown author').replace(/^(.+?)\s+Unknown author$/i, '$1'),
       licence,
       licenceUrl: meta.LicenseUrl || null,
       attributionRequired: String(meta.AttributionRequired) === 'true',
