@@ -12,8 +12,9 @@ export default function LibraryBrowser({ articles, traditions }: { articles: Art
   const pathname = usePathname();
   const type = params.get('type') as EntryType | null;
   const tradition = params.get('tradition');
+  const sort = params.get('sort') === 'spectrum' ? 'spectrum' : 'title';
 
-  const setFilter = (key: 'type' | 'tradition', value: string | null) => {
+  const setFilter = (key: 'type' | 'tradition' | 'sort', value: string | null) => {
     const next = new URLSearchParams(params.toString());
     if (value) next.set(key, value);
     else next.delete(key);
@@ -22,8 +23,11 @@ export default function LibraryBrowser({ articles, traditions }: { articles: Art
   };
 
   const filtered = useMemo(
-    () => articles.filter((a) => (!type || a.type === type) && (!tradition || a.traditions.includes(tradition))),
-    [articles, type, tradition],
+    () =>
+      articles
+        .filter((a) => (!type || a.type === type) && (!tradition || a.traditions.includes(tradition)))
+        .sort((a, b) => (sort === 'spectrum' ? (b.spectrum ?? 0) - (a.spectrum ?? 0) || a.title.localeCompare(b.title) : a.title.localeCompare(b.title))),
+    [articles, type, tradition, sort],
   );
 
   const chip = (active: boolean) =>
@@ -50,12 +54,21 @@ export default function LibraryBrowser({ articles, traditions }: { articles: Art
           ))}
         </div>
       </div>
-      <p className="mt-6 text-sm text-faint" aria-live="polite">
-        {filtered.length} {filtered.length === 1 ? 'entry' : 'entries'}
-        {type ? ` · ${ENTRY_TYPE_LABELS[type].plural}` : ''}
-        {tradition ? ` · ${tradition}` : ''}
-      </p>
-      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-faint" aria-live="polite">
+          {filtered.length} {filtered.length === 1 ? 'entry' : 'entries'}
+          {type ? ` · ${ENTRY_TYPE_LABELS[type].plural}` : ''}
+          {tradition ? ` · ${tradition}` : ''}
+        </p>
+        <div className="flex items-center gap-1 text-sm" role="group" aria-label="Sort">
+          <span className="mr-1 text-faint">Sort</span>
+          <button type="button" className={chip(sort === 'title')} aria-pressed={sort === 'title'} onClick={() => setFilter('sort', null)}>A–Z</button>
+          <button type="button" className={chip(sort === 'spectrum')} aria-pressed={sort === 'spectrum'} onClick={() => setFilter('sort', 'spectrum')}>
+            <span className="spectrum-text font-semibold">Spectrum</span>
+          </button>
+        </div>
+      </div>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {filtered.map((a) => (
           <ArticleCard key={a.slug} article={a} />
         ))}

@@ -15,6 +15,7 @@ facts:
     value: Valentinus, Basilides
   - label: Key terms
     value: Gnosis, Demiurge, archons, aeons, Pleroma, Sophia
+spectrum: 400
 status: draft
 updated: 2026-12-16
 sources:

@@ -14,6 +14,7 @@ facts:
     value: Phaedo, Republic, Symposium, Parmenides, Timaeus
   - label: Central image
     value: The allegory of the cave
+spectrum: 400
 status: draft
 updated: 2026-12-16
 sources:

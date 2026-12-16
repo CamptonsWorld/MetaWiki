@@ -16,6 +16,7 @@ facts:
     value: '"Who am I?" (Tamil: Nān Yār?)'
   - label: Difficulty
     value: Simple to begin; traditionally said to deepen over a lifetime
+spectrum: 700
 status: draft
 updated: 2026-12-16
 sources:

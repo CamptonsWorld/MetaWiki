@@ -15,6 +15,7 @@ facts:
     value: Ammonius Saccas, in Alexandria
   - label: Main work
     value: The Enneads, edited by Porphyry
+spectrum: 600
 status: draft
 updated: 2026-12-16
 sources:

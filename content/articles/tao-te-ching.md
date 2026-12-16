@@ -16,6 +16,7 @@ facts:
     value: Dao jing (chapters 1–37) and De jing (chapters 38–81)
   - label: Earliest manuscripts
     value: Guodian (c. 300 BCE), Mawangdui (before 168 BCE)
+spectrum: 600
 status: draft
 updated: 2026-12-16
 sources:

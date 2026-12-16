@@ -16,6 +16,7 @@ facts:
     value: The Archetypes and the Collective Unconscious (Collected Works, vol. 9i)
   - label: Related terms
     value: Archetype, shadow, anima and animus, the Self
+spectrum: 350
 status: draft
 updated: 2026-12-16
 sources:

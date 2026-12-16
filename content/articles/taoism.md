@@ -15,6 +15,7 @@ facts:
     value: Dao, de, wu wei, yin and yang, qi
   - label: Scripture collection
     value: Daozang (Daoist Canon)
+spectrum: 600
 status: draft
 updated: 2026-12-16
 sources:

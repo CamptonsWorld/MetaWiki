@@ -4,6 +4,10 @@ import { notFound } from 'next/navigation';
 import ArticleReader from '@/components/ArticleReader';
 import ArticleCard from '@/components/ArticleCard';
 import CiteThis from '@/components/CiteThis';
+import Emblem from '@/components/Emblem';
+import ReadingTracker from '@/components/ReadingTracker';
+import SpectrumMeter from '@/components/SpectrumMeter';
+import { spectrumColor } from '@/lib/hawkins';
 import { getArticle, getArticles, toMeta } from '@/lib/content';
 import { ENTRY_TYPE_LABELS, type Source } from '@/lib/content/schema';
 import { editUrl, formatDate, historyUrl, SITE } from '@/lib/site';
@@ -63,8 +67,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     citation: article.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, author: s.author, url: s.url })),
   };
 
+  const color = spectrumColor(article.spectrum);
   const infobox = (
-    <div className="glass rounded-2xl p-5">
+    <div className="glass overflow-hidden rounded-2xl">
+      <div className="aspect-[16/9] border-b border-line">
+        <Emblem slug={article.slug} type={article.type} color={color} className="h-full w-full" />
+      </div>
+      <div className="p-5">
       <div className="font-heading text-lg font-bold text-ink">{article.title}</div>
       <dl className="mt-3 divide-y divide-line text-sm">
         <div className="flex gap-3 py-2">
@@ -99,19 +108,27 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </div>
         ))}
       </dl>
+      {article.spectrum && (
+        <div className="mt-4 border-t border-line pt-4">
+          <SpectrumMeter loc={article.spectrum} note={article.spectrumNote} />
+        </div>
+      )}
+      </div>
     </div>
   );
 
   return (
-    <article className="mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6 sm:pt-12">
+    <article className="mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6 sm:pt-12" style={{ ['--lvl' as string]: color }}>
+      <ReadingTracker slug={article.slug} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav aria-label="Breadcrumb" className="text-sm text-faint">
-        <Link href="/wiki" className="hover:text-ink">Library</Link>
+        <Link href="/wiki" className="hover:text-ink">Articles</Link>
         <span className="mx-2">/</span>
         <Link href={`/wiki?type=${article.type}`} className="hover:text-ink">{typeLabel.plural}</Link>
       </nav>
 
       <header className="mt-4 max-w-3xl">
+        <div className="mb-3 h-1 w-16 rounded-full" style={{ background: color, boxShadow: `0 0 18px ${color}` }} />
         <h1 className="font-heading text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">{article.title}</h1>
         <p className="mt-4 text-lg leading-relaxed text-muted">{article.summary}</p>
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-faint">

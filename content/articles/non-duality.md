@@ -14,6 +14,7 @@ facts:
     value: Upanishads, Mūlamadhyamakakārikā, Enneads, Tao Te Ching
   - label: Modern usage
     value: Popularised in the West since the 19th century
+spectrum: 700
 status: draft
 updated: 2026-12-16
 sources:

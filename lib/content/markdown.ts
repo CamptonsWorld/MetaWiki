@@ -127,7 +127,7 @@ function renderNodes(nodes: RootContent[], resolve: LinkResolver, idPrefix: stri
 }
 
 export function emptyProblems(): RenderProblems {
-  return { brokenLinks: [], claimCount: { history: 0, teaching: 0, interpretation: 0, speculative: 0 } };
+  return { brokenLinks: [], claimCount: { history: 0, evidence: 0, teaching: 0, interpretation: 0, speculative: 0 } };
 }
 
 /**

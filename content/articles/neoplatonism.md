@@ -15,6 +15,7 @@ facts:
     value: The One, Intellect (Nous), Soul
   - label: Ended as a school
     value: Athenian Academy closed after 529 CE
+spectrum: 600
 status: draft
 updated: 2026-12-16
 sources:

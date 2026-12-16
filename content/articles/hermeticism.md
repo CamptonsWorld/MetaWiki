@@ -16,6 +16,7 @@ facts:
     value: Marsilio Ficino (1463, published 1471)
   - label: Dating established by
     value: Isaac Casaubon (1614)
+spectrum: 400
 status: draft
 updated: 2026-12-16
 sources:

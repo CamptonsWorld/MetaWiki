@@ -181,5 +181,5 @@ export function buildSearchIndex(): IndexDoc[] {
 }
 
 export function pageHref(slug: string): string {
-  return slug === 'map-of-consciousness' ? '/lenses/map-of-consciousness' : `/${slug}`;
+  return slug === 'map-of-consciousness' ? '/map' : `/${slug}`;
 }

@@ -15,6 +15,7 @@ facts:
     value: al-Ghazālī, Ibn ʿArabī, Rūmī
   - label: Key practices
     value: Dhikr, the master–disciple bond, spiritual retreat
+spectrum: 500
 status: draft
 updated: 2026-12-16
 sources:

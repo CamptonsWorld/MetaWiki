@@ -14,7 +14,7 @@ describe('content library', () => {
     expect(article.sources.length).toBeGreaterThanOrEqual(3);
     expect(article.problems.brokenLinks).toEqual([]);
     for (const level of article.levels) {
-      expect(level.html).not.toMatch(/\[(history|teaching|interpretation|speculative)\]/);
+      expect(level.html).not.toMatch(/\[(history|evidence|teaching|interpretation|speculative)\]/);
       expect(level.html).not.toContain('[[');
     }
   });

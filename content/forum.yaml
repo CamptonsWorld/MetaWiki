@@ -1,0 +1,83 @@
+# Sample threads for the mock forum. They are clearly labelled as samples on the site.
+# Posts written by readers are kept in their own browser until accounts launch.
+categories:
+  - id: general
+    name: General discussion
+    blurb: Introductions, open questions and anything that does not fit elsewhere.
+    color: '#22d3ee'
+  - id: science
+    name: Consciousness science
+    blurb: Theories, experiments and papers on the mind and brain.
+    color: '#60a5fa'
+  - id: traditions
+    name: Traditions and texts
+    blurb: Reading groups and questions about specific teachings and books.
+    color: '#a78bfa'
+  - id: practice
+    name: Practice
+    blurb: Meditation, contemplation and daily exercises. Share what works and what does not.
+    color: '#4ade80'
+  - id: site
+    name: MetaWiki feedback
+    blurb: Ideas for the site, article requests and editorial questions.
+    color: '#f59e0b'
+
+threads:
+  - id: welcome
+    category: general
+    title: Welcome to the MetaWiki forum (start here)
+    author: MetaWiki team
+    date: 2026-12-16
+    pinned: true
+    body: |
+      This is a preview of the community space. Say hello, tell us what brought you here, and what you would like to read about.
+
+      Ground rules: be kind, cite sources when you make factual claims, and label your own views as interpretation. Believers and sceptics are both welcome.
+    replies:
+      - author: Sample reader
+        date: 2026-12-16
+        body: Came here from the Hawkins map. Happy to see it explained honestly alongside the actual science.
+  - id: iit-pseudoscience
+    category: science
+    title: Is integrated information theory really "pseudoscience"?
+    author: Sample reader
+    date: 2026-12-15
+    body: |
+      The 2023 letter and the 2025 Nature Neuroscience piece called IIT unscientific, but the Cogitate study tested it like any other theory. Where do people land on this?
+    replies:
+      - author: Sample reader
+        date: 2026-12-15
+        body: I think the label was too strong. The core axioms are hard to test, but the posterior hot-zone prediction was testable, and it did not come out well.
+      - author: Sample reader
+        date: 2026-12-16
+        body: The article here covers both sides. My take is that "unconfirmed" is fairer than "pseudoscience".
+  - id: tao-reading-group
+    category: traditions
+    title: Reading group, Tao Te Ching chapters 1 to 10
+    author: Sample reader
+    date: 2026-12-14
+    body: |
+      Let's read ten short chapters a week. Which translation are you using? I am comparing Legge (public domain) with a modern one.
+    replies:
+      - author: Sample reader
+        date: 2026-12-14
+        body: Chapter 11 (the empty hub of the wheel) is my favourite. Looking forward to it.
+  - id: breath-counting
+    category: practice
+    title: Breath counting, I can never get past four
+    author: Sample reader
+    date: 2026-12-13
+    body: |
+      Trying the "count ten breaths" daily practice. My mind wanders by four every time. Is that normal?
+    replies:
+      - author: Sample reader
+        date: 2026-12-13
+        body: Completely normal. Noticing you lost count and starting again is the exercise. It gets easier over weeks, not days.
+  - id: request-buddhism
+    category: site
+    title: 'Article request: a full entry on Buddhism and the Abhidharma'
+    author: Sample reader
+    date: 2026-12-12
+    body: |
+      The library has Advaita, Sufism and Daoism, but Buddhism only appears in passing. The Abhidharma's map of mind states would pair well with the science section.
+    replies: []

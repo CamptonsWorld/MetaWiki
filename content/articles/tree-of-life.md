@@ -15,6 +15,7 @@ facts:
     value: Sefer Yetzirah, Bahir, Zohar, works of Isaac Luria and his school
   - label: Source of all
     value: Ein Sof, the Infinite
+spectrum: 500
 status: draft
 updated: 2026-12-16
 sources:

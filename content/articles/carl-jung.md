@@ -15,6 +15,7 @@ facts:
     value: Analytical psychology, archetypes, introversion and extraversion
   - label: Key works
     value: Psychological Types (1921), The Red Book (published 2009), Memories, Dreams, Reflections (1962)
+spectrum: 350
 status: draft
 updated: 2026-12-16
 sources:

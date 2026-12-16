@@ -15,6 +15,7 @@ facts:
     value: Upanishads, Bhagavad Gītā, Brahma Sūtras
   - label: Key terms
     value: Brahman, ātman, māyā, avidyā, mokṣa
+spectrum: 700
 status: draft
 updated: 2026-12-16
 sources:
